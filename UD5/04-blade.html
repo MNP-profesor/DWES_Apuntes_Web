@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-a85f7aadac8c9481322e896b960dc966.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-47bfbafd3c5e600995ec7c079a5ae121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-aeb48950b4b1bef16bab87eaee222377.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-47bfbafd3c5e600995ec7c079a5ae121.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-3ad145df84298d0c3703d3e74062be23.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-86413b382320b0407f25e9f4eaf13116.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-3ad145df84298d0c3703d3e74062be23.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -598,11 +598,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#el-escapado-automático-tu-seguro-anti-xss" id="toc-el-escapado-automático-tu-seguro-anti-xss" class="nav-link" data-scroll-target="#el-escapado-automático-tu-seguro-anti-xss">El escapado automático (tu seguro anti-XSS)</a></li>
   </ul></li>
-  <li><a href="#la-vista-del-listado-index" id="toc-la-vista-del-listado-index" class="nav-link" data-scroll-target="#la-vista-del-listado-index">La vista del listado (<code>index</code>)</a>
+  <li><a href="#la-vista-del-listado-index.blade.php" id="toc-la-vista-del-listado-index.blade.php" class="nav-link" data-scroll-target="#la-vista-del-listado-index.blade.php">La vista del listado (<code>index.blade.php</code>)</a>
   <ul class="collapse">
   <li><a href="#directivas-de-control" id="toc-directivas-de-control" class="nav-link" data-scroll-target="#directivas-de-control">Directivas de control</a></li>
   </ul></li>
-  <li><a href="#la-vista-de-la-ficha-show" id="toc-la-vista-de-la-ficha-show" class="nav-link" data-scroll-target="#la-vista-de-la-ficha-show">La vista de la ficha (<code>show</code>)</a></li>
+  <li><a href="#la-vista-de-la-ficha-show.blade.php" id="toc-la-vista-de-la-ficha-show.blade.php" class="nav-link" data-scroll-target="#la-vista-de-la-ficha-show.blade.php">La vista de la ficha (<code>show.blade.php</code>)</a></li>
   <li><a href="#layouts-y-componentes-una-sola-plantilla-para-todo-el-sitio" id="toc-layouts-y-componentes-una-sola-plantilla-para-todo-el-sitio" class="nav-link" data-scroll-target="#layouts-y-componentes-una-sola-plantilla-para-todo-el-sitio">Layouts y componentes: una sola plantilla para todo el sitio</a></li>
   <li><a href="#componentes-con-props-piezas-reutilizables" id="toc-componentes-con-props-piezas-reutilizables" class="nav-link" data-scroll-target="#componentes-con-props-piezas-reutilizables">Componentes con <code>@props</code>: piezas reutilizables</a></li>
   <li><a href="#actividades" id="toc-actividades" class="nav-link" data-scroll-target="#actividades">Actividades</a></li>
@@ -678,7 +678,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-3"><a href="#cb5-3" aria-label="3"></a>]))<span class="ot">;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>HTML recibido:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>Hola <span class="dv">&amp;lt;</span>script<span class="dv">&amp;gt;</span>alert(<span class="dv">&amp;quot;</span>hackeado<span class="dv">&amp;quot;</span>)<span class="dv">&amp;lt;</span>/script<span class="dv">&amp;gt;</span><span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>El navegador <strong>muestra</strong> el texto del script, pero no lo ejecuta. En UD3 este escapado lo hacías tú a mano en cada <code>echo</code>; aquí es imposible olvidarlo.</p>
+<p>El navegador <strong>muestra</strong> el texto del script, pero no lo ejecuta. En UD3 este escapado lo hacías tú a mano en cada <code>echo</code>, pero aquí es imposible olvidarlo.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -694,12 +694,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </section>
 </section>
-<section id="la-vista-del-listado-index" class="level2">
-<h2 class="anchored" data-anchor-id="la-vista-del-listado-index">La vista del listado (<code>index</code>)</h2>
+<section id="la-vista-del-listado-index.blade.php" class="level2">
+<h2 class="anchored" data-anchor-id="la-vista-del-listado-index.blade.php">La vista del listado (<code>index.blade.php</code>)</h2>
 <p>El listado recorre los contactos que le pasa el controlador: es el caso ideal para ver las directivas de control de Blade.</p>
 <section id="directivas-de-control" class="level3">
 <h3 class="anchored" data-anchor-id="directivas-de-control">Directivas de control</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a>{{<span class="op">--</span> Fragmento parcial<span class="ot">,</span> el completo<span class="ot">,</span> con el layout<span class="ot">,</span> lo verás más abajo <span class="op">--</span>}}</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a>{{<span class="op">--</span> resources<span class="op">/</span>views<span class="op">/</span>contactos<span class="op">/</span>index<span class="op">.</span>blade<span class="op">.</span>php <span class="op">--</span>}}</span>
 <span id="cb7-2"><a href="#cb7-2" aria-label="2"></a><span class="op">&lt;</span>h1<span class="op">&gt;</span>Agenda ({{ <span class="fu">count</span>(<span class="va">$contactos</span>) }})<span class="op">&lt;/</span>h1<span class="op">&gt;</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-label="3"></a></span>
 <span id="cb7-4"><a href="#cb7-4" aria-label="4"></a><span class="pp">@</span><span class="cf">if</span> (<span class="kw">empty</span>(<span class="va">$contactos</span>))</span>
@@ -772,7 +772,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-2"><a href="#cb9-2" aria-label="2"></a>    <span class="op">&lt;</span>p<span class="op">&gt;</span>Agenda vacía<span class="op">.&lt;/</span>p<span class="op">&gt;</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-label="3"></a><span class="pp">@</span>endempty</span>
 <span id="cb9-4"><a href="#cb9-4" aria-label="4"></a></span>
-<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a><span class="pp">@</span>unless (<span class="va">$esAdmin</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-label="5"></a><span class="pp">@</span>unless (<span class="va">$esAdmin</span>) <span class="co">// Equivale a -&gt; if (! $esAdmin)</span></span>
 <span id="cb9-6"><a href="#cb9-6" aria-label="6"></a>    <span class="op">&lt;</span>p<span class="op">&gt;</span>Solo lectura<span class="op">.&lt;/</span>p<span class="op">&gt;</span></span>
 <span id="cb9-7"><a href="#cb9-7" aria-label="7"></a><span class="pp">@</span>endunless</span>
 <span id="cb9-8"><a href="#cb9-8" aria-label="8"></a></span>
@@ -782,18 +782,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Con <code>$contactos = []</code>, <code>$esAdmin = false</code> y <code>$mensaje</code> sin definir:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>Agenda vacía.<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-label="2"></a><span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>Solo lectura.<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Y <code>@forelse</code> unifica <code>@foreach</code> y <code>@empty</code> en una sola estructura: recorre la colección y, si está vacía, ejecuta el bloque <code>@empty</code>.</p>
+<p>Por otra parte tenemos <code>@forelse</code>, que unifica <code>@foreach</code> y <code>@empty</code> en una sola estructura: recorre la colección y, si está vacía, ejecuta el bloque <code>@empty</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a><span class="pp">@</span>forelse (<span class="va">$contactos</span> <span class="kw">as</span> <span class="va">$c</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-label="2"></a>    <span class="op">&lt;</span>li<span class="op">&gt;</span>{{ <span class="va">$c</span>[<span class="st">'nombre'</span>] }}<span class="op">&lt;/</span>li<span class="op">&gt;</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-label="3"></a><span class="pp">@</span><span class="kw">empty</span></span>
 <span id="cb11-4"><a href="#cb11-4" aria-label="4"></a>    <span class="op">&lt;</span>p<span class="op">&gt;</span>Agenda vacía<span class="op">.&lt;/</span>p<span class="op">&gt;</span></span>
 <span id="cb11-5"><a href="#cb11-5" aria-label="5"></a><span class="pp">@</span>endforelse</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Con <code>$contactos = []</code> solo se imprime <code>&lt;p&gt;Agenda vacía.&lt;/p&gt;</code>; con contactos, un <code>&lt;li&gt;</code> por cada uno.</p>
+<p>Con <code>$contactos = []</code> solo se imprime <code>&lt;p&gt;Agenda vacía.&lt;/p&gt;</code>. Con contactos, un imprime un <code>&lt;li&gt;</code> por cada uno.</p>
 </section>
 </section>
-<section id="la-vista-de-la-ficha-show" class="level2">
-<h2 class="anchored" data-anchor-id="la-vista-de-la-ficha-show">La vista de la ficha (<code>show</code>)</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a>{{<span class="op">--</span> Fragmento parcial<span class="ot">,</span> el completo<span class="ot">,</span> con el layout<span class="ot">,</span> lo verás más abajo <span class="op">--</span>}}</span>
+<section id="la-vista-de-la-ficha-show.blade.php" class="level2">
+<h2 class="anchored" data-anchor-id="la-vista-de-la-ficha-show.blade.php">La vista de la ficha (<code>show.blade.php</code>)</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a>{{<span class="op">--</span> resources<span class="op">/</span>views<span class="op">/</span>contactos<span class="op">/</span>show<span class="op">.</span>blade<span class="op">.</span>php <span class="op">--</span>}}</span>
 <span id="cb12-2"><a href="#cb12-2" aria-label="2"></a><span class="pp">@</span><span class="cf">if</span> (<span class="va">$contacto</span> <span class="op">===</span> <span class="kw">null</span>)</span>
 <span id="cb12-3"><a href="#cb12-3" aria-label="3"></a>    <span class="op">&lt;</span>h1<span class="op">&gt;</span>Contacto no encontrado<span class="op">&lt;/</span>h1<span class="op">&gt;</span></span>
 <span id="cb12-4"><a href="#cb12-4" aria-label="4"></a>    <span class="op">&lt;</span>p<span class="op">&gt;</span>No existe ningún contacto con id {{ <span class="va">$id</span> }}<span class="op">.&lt;/</span>p<span class="op">&gt;</span></span>
@@ -828,7 +828,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="layouts-y-componentes-una-sola-plantilla-para-todo-el-sitio" class="level2">
 <h2 class="anchored" data-anchor-id="layouts-y-componentes-una-sola-plantilla-para-todo-el-sitio">Layouts y componentes: una sola plantilla para todo el sitio</h2>
-<p>Sin layouts, cada vista repite <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, el menú y el pie. La solución moderna son los <strong>componentes anónimos</strong>: un fichero en <code>resources/views/components/</code> que se usa como etiqueta <code>&lt;x-nombre&gt;</code>.</p>
+<p>Sin layouts, cada vista repite <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code>, el menú y el pie. La solución son los <strong>componentes anónimos</strong>: un fichero en <code>resources/views/components/</code> que se usa como etiqueta <code>&lt;x-nombre&gt;</code>. En caso de <strong>layout</strong>, sería <code>&lt;x-layout&gt;</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb13-1"><a href="#cb13-1" aria-label="1"></a>{{<span class="op">--</span> resources<span class="op">/</span>views<span class="op">/</span>components<span class="op">/</span>layout<span class="op">.</span>blade<span class="op">.</span>php <span class="op">--</span>}}</span>
 <span id="cb13-2"><a href="#cb13-2" aria-label="2"></a><span class="op">&lt;!</span><span class="cn">DOCTYPE</span> html<span class="op">&gt;</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-label="3"></a><span class="op">&lt;</span>html lang<span class="op">=</span><span class="st">"es"</span><span class="op">&gt;</span></span>
@@ -848,7 +848,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb13-17"><a href="#cb13-17" aria-label="17"></a><span class="op">&lt;/</span>html<span class="op">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>asset('css/app.css')</code> genera la URL de un fichero de la carpeta <code>public/</code>, la única accesible desde el navegador. Crea la carpeta <code>css</code> y el fichero <code>public/css/app.css</code> con unos estilos mínimos, para que se vea el efecto de filas alternas de <code>$loop-&gt;odd</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource css number-lines code-with-copy"><code class="sourceCode css"><span id="cb14-1"><a href="#cb14-1" aria-label="1"></a><span class="co">/* public/css/app.css */</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-label="2"></a>ul { <span class="kw">list-style</span><span class="ch">:</span> <span class="dv">none</span><span class="op">;</span> <span class="kw">padding</span><span class="ch">:</span> <span class="dv">0</span><span class="op">;</span> }</span>
+<span id="cb14-2"><a href="#cb14-2" aria-label="2"></a>ul { <span class="kw">list-style</span><span class="ch">:</span> <span class="dv">none</span><span class="op">;</span> <span class="kw">padding</span><span class="ch">:</span> <span class="dv">0</span><span class="op">;</span> <span class="kw">max-width</span><span class="ch">:</span> <span class="dv">20</span><span class="dt">rem</span><span class="op">;</span> }</span>
 <span id="cb14-3"><a href="#cb14-3" aria-label="3"></a>li { <span class="kw">padding</span><span class="ch">:</span> <span class="dv">4</span><span class="dt">px</span> <span class="dv">8</span><span class="dt">px</span><span class="op">;</span> }</span>
 <span id="cb14-4"><a href="#cb14-4" aria-label="4"></a>li<span class="fu">.impar</span> { <span class="kw">background</span><span class="ch">:</span> <span class="cn">#eef2f7</span><span class="op">;</span> }</span>
 <span id="cb14-5"><a href="#cb14-5" aria-label="5"></a>li<span class="fu">.par</span>   { <span class="kw">background</span><span class="ch">:</span> <span class="cn">#ffffff</span><span class="op">;</span> }</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
@@ -865,17 +865,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>{{ $slot }}</strong> representa el contenido principal o por defecto que se inyecta dentro de un componente Blade.</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Advertencia</span>Errores frecuentes
+<span class="screen-reader-only">Nota</span>Nota
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>El layout usa <code>route('acerca')</code>, pero esa ruta no existe todavía en <code>routes/web.php</code>. Añádela junto a las de <code>contactos</code>:</p>
+<p>El layout usa <code>route('acerca')</code>, pero esa ruta no existe todavía en <code>routes/web.php</code>.</p>
+<p>Añádela junto a las de <code>contactos</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb15-1"><a href="#cb15-1" aria-label="1"></a>Route::get(<span class="st">'/acerca'</span><span class="ot">,</span> <span class="kw">fn</span> () =&gt; <span class="st">'Agenda de contactos — proyecto de ejemplo de UD5'</span>)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-label="2"></a>     -&gt;name(<span class="st">'acerca'</span>)<span class="ot">;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Sin ella, cualquier vista que use <code>&lt;x-layout&gt;</code> (como <code>contactos/index.blade.php</code>) fallará con <code>Route [acerca] not defined</code> — aunque <code>contactos/show.blade.php</code> funcione bien, porque esa vista no usa el layout todavía.</p>
@@ -914,9 +915,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb17-2"><a href="#cb17-2" aria-label="2"></a><span class="dt">&lt;</span><span class="kw">html</span><span class="ot"> lang</span><span class="op">=</span><span class="st">"es"</span><span class="dt">&gt;</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-label="3"></a><span class="dt">&lt;</span><span class="kw">head</span><span class="dt">&gt;&lt;</span><span class="kw">meta</span><span class="ot"> charset</span><span class="op">=</span><span class="st">"utf-8"</span><span class="dt">&gt;&lt;</span><span class="kw">title</span><span class="dt">&gt;</span>Listado de contactos<span class="dt">&lt;/</span><span class="kw">title</span><span class="dt">&gt;&lt;/</span><span class="kw">head</span><span class="dt">&gt;</span></span>
 <span id="cb17-4"><a href="#cb17-4" aria-label="4"></a><span class="dt">&lt;</span><span class="kw">body</span><span class="dt">&gt;</span></span>
-<span id="cb17-5"><a href="#cb17-5" aria-label="5"></a>    <span class="dt">&lt;</span><span class="kw">nav</span><span class="dt">&gt;&lt;</span><span class="kw">a</span><span class="ot"> href</span><span class="op">=</span><span class="st">"..."</span><span class="dt">&gt;</span>Contactos<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span> · <span class="dt">&lt;</span><span class="kw">a</span><span class="ot"> href</span><span class="op">=</span><span class="st">"..."</span><span class="dt">&gt;</span>Acerca de<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;&lt;/</span><span class="kw">nav</span><span class="dt">&gt;</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-label="5"></a>    <span class="dt">&lt;</span><span class="kw">nav</span><span class="dt">&gt;&lt;</span><span class="kw">a</span><span class="ot"> href</span><span class="op">=</span><span class="st">"..."</span><span class="dt">&gt;</span>Contactos<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span> | <span class="dt">&lt;</span><span class="kw">a</span><span class="ot"> href</span><span class="op">=</span><span class="st">"..."</span><span class="dt">&gt;</span>Acerca de<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;&lt;/</span><span class="kw">nav</span><span class="dt">&gt;</span></span>
 <span id="cb17-6"><a href="#cb17-6" aria-label="6"></a>    <span class="dt">&lt;</span><span class="kw">main</span><span class="dt">&gt;&lt;</span><span class="kw">h1</span><span class="dt">&gt;</span>Agenda<span class="dt">&lt;/</span><span class="kw">h1</span><span class="dt">&gt;</span> ...listado... <span class="dt">&lt;/</span><span class="kw">main</span><span class="dt">&gt;</span></span>
-<span id="cb17-7"><a href="#cb17-7" aria-label="7"></a>    <span class="dt">&lt;</span><span class="kw">footer</span><span class="dt">&gt;</span>2º DAW · DWES<span class="dt">&lt;/</span><span class="kw">footer</span><span class="dt">&gt;</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-label="7"></a>    <span class="dt">&lt;</span><span class="kw">footer</span><span class="dt">&gt;</span>2º DAW | DWES<span class="dt">&lt;/</span><span class="kw">footer</span><span class="dt">&gt;</span></span>
 <span id="cb17-8"><a href="#cb17-8" aria-label="8"></a><span class="dt">&lt;/</span><span class="kw">body</span><span class="dt">&gt;</span></span>
 <span id="cb17-9"><a href="#cb17-9" aria-label="9"></a><span class="dt">&lt;/</span><span class="kw">html</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Cambia el <code>&lt;nav&gt;</code> del layout y el cambio aparece en <strong>todas</strong> las páginas al instante: eso es generar el aspecto visual con controles del servidor.</p>
@@ -953,24 +954,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Micro-ejercicio en clase: la vista «Acerca de»
+<span class="screen-reader-only">Nota</span>Crea la vista ‘Acerca de’
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Ahora mismo la ruta <code>acerca</code> devuelve solo un texto, así que esa página no tiene menú, pie ni estilos. Conviértela en una vista Blade que use el mismo layout que el listado y la ficha y que, como la ficha, tenga un enlace para volver al listado.</p>
+<p>Ahora mismo la ruta <code>acerca</code> devuelve solo un texto, así que esa página no tiene menú, pie ni estilos. Conviértela en una vista Blade que use el mismo layout que el listado y la ficha. Además, también debe tener un enlace para volver al listado de contactos.</p>
 <ol type="1">
 <li>Crea <code>resources/views/acerca.blade.php</code> con su contenido dentro de <code>&lt;x-layout titulo="Acerca de"&gt;</code>.</li>
 <li>Muestra un título y una frase sobre la aplicación.</li>
 <li>Añade el enlace <code>← Volver al listado</code>, construido con <code>route()</code>.</li>
 <li>Cambia la ruta <code>acerca</code> para que devuelva esa vista con <code>view()</code>, sin cambiar su nombre.</li>
 </ol>
-<p>Compruébalo: en <code>/acerca</code> deben aparecer el menú y el pie, y el enlace debe llevarte al listado.</p>
+<p>Comprueba que en <code>/acerca</code> aparecen ahora el menú, el pie, y el enlace que te lleva al listado.</p>
 </div>
 </div>
 </section>
 <section id="componentes-con-props-piezas-reutilizables" class="level2">
 <h2 class="anchored" data-anchor-id="componentes-con-props-piezas-reutilizables">Componentes con <code>@props</code>: piezas reutilizables</h2>
-<p>Crea el siguiente componente:</p>
+<p>Un <strong>componente</strong> es un trozo de vista que escribes una sola vez y reutilizas con una etiqueta <code>&lt;x-nombre /&gt;</code>, como el <code>&lt;x-layout&gt;</code> indicado en la sección.</p>
+<p>Las <strong>props</strong> son los atributos con que lo llamas, y dentro del componente llegan como variables, igual que los parámetros de una función.</p>
+<p>El listado muestra cada contacto con su nombre enlazado a la ficha y su teléfono. Ese bloque, la “tarjeta”, se puede reutilizar en más de una vista (<strong>actualmente en el listado</strong> , pero también se utilizará <strong>más adelante en</strong> la vista de <strong>favoritos</strong>).</p>
+<p>Este es el motivo de convertir fragmentos de código en componentes. Crea el siguiente:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb20-1"><a href="#cb20-1" aria-label="1"></a>{{<span class="op">--</span> resources<span class="op">/</span>views<span class="op">/</span>components<span class="op">/</span>tarjeta<span class="op">.</span>blade<span class="op">.</span>php <span class="op">--</span>}}</span>
 <span id="cb20-2"><a href="#cb20-2" aria-label="2"></a><span class="pp">@</span>props([<span class="st">'id'</span><span class="ot">,</span> <span class="st">'nombre'</span><span class="ot">,</span> <span class="st">'tlf'</span>])</span>
 <span id="cb20-3"><a href="#cb20-3" aria-label="3"></a><span class="op">&lt;</span>article <span class="kw">class</span><span class="op">=</span><span class="st">"tarjeta"</span><span class="op">&gt;</span></span>
@@ -979,38 +983,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb20-6"><a href="#cb20-6" aria-label="6"></a>    <span class="op">&lt;/</span>a<span class="op">&gt;</span></span>
 <span id="cb20-7"><a href="#cb20-7" aria-label="7"></a>    ({{ <span class="va">$tlf</span> }})</span>
 <span id="cb20-8"><a href="#cb20-8" aria-label="8"></a><span class="op">&lt;/</span>article<span class="op">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>La prop <code>id</code> es necesaria para poder construir el enlace a la ficha dentro del propio componente — sin ella, <code>&lt;x-tarjeta&gt;</code> solo podría mostrar datos, no enlazar a ningún sitio.</p>
-<p>Esto <strong>sustituye</strong> el <code>&lt;ul&gt;</code> de <code>&lt;li&gt;</code> del listado dentro de <code>index.blade.php</code> (la parte entre <code>&lt;!-- Listado INI --&gt;</code> y <code>&lt;!-- Listado FIN --&gt;</code>).</p>
+<ul>
+<li><p><code>@props([...])</code> declara qué props espera el componente. Dentro se usan como variables normales: <code>{ $nombre }</code>.</p></li>
+<li><p>El nombre del fichero es el de la etiqueta: <code>tarjeta.blade.php</code> se usa como <code>&lt;x-tarjeta&gt;</code>.</p></li>
+<li><p>La prop <code>id</code> es necesaria para poder construir el enlace a la ficha dentro del propio componente: sin ella, <code>&lt;x-tarjeta&gt;</code> solo podría mostrar datos, no enlazar a ningún sitio.</p></li>
+</ul>
+<p>Úsalo en el listado de <code>index.blade.php</code>: sustituye lo que hay entre <code>&lt;!-- Código a sustituir INI --&gt;</code> y <code>&lt;!-- Código a sustituir FIN --&gt;</code>.</p>
+<p>Antes de compararlas, una regla de CSS: un <code>&lt;article&gt;</code> es un elemento de bloque, así que el número del listado y la tarjeta saldrían en líneas distintas. Para dejarlos en la misma línea, añade esta regla a <code>public/css/app.css</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource css number-lines code-with-copy"><code class="sourceCode css"><span id="cb21-1"><a href="#cb21-1" aria-label="1"></a><span class="fu">.tarjeta</span> { <span class="kw">display</span><span class="ch">:</span> <span class="dv">inline</span><span class="op">;</span> }</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Para ver qué ahorra el componente, compara la misma tarjeta escrita a mano (antes) y con <code>&lt;x-tarjeta&gt;</code> (después): <strong>en pantalla el resultado es idéntico</strong>.</p>
 <p><strong>Antes</strong> (la tarjeta escrita a mano en el listado):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb21-1"><a href="#cb21-1" aria-label="1"></a>{{<span class="op">--</span> resources<span class="op">/</span>views<span class="op">/</span>contactos<span class="op">/</span>index<span class="op">.</span>blade<span class="op">.</span>php <span class="op">--</span>}}</span>
-<span id="cb21-2"><a href="#cb21-2" aria-label="2"></a><span class="op">&lt;</span>x<span class="op">-</span>layout titulo<span class="op">=</span><span class="st">"Listado de contactos"</span><span class="op">&gt;</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-label="3"></a>    <span class="op">&lt;</span>h1<span class="op">&gt;</span>Agenda ({{ <span class="fu">count</span>(<span class="va">$contactos</span>) }})<span class="op">&lt;/</span>h1<span class="op">&gt;</span></span>
-<span id="cb21-4"><a href="#cb21-4" aria-label="4"></a></span>
-<span id="cb21-5"><a href="#cb21-5" aria-label="5"></a>    <span class="op">&lt;!--</span> Listado <span class="cn">INI</span> <span class="op">-</span>-&gt;</span>
-<span id="cb21-6"><a href="#cb21-6" aria-label="6"></a>    <span class="pp">@</span><span class="cf">if</span> (<span class="kw">empty</span>(<span class="va">$contactos</span>))</span>
-<span id="cb21-7"><a href="#cb21-7" aria-label="7"></a>        <span class="op">&lt;</span>p<span class="op">&gt;</span>No hay contactos todavía<span class="op">.&lt;/</span>p<span class="op">&gt;</span></span>
-<span id="cb21-8"><a href="#cb21-8" aria-label="8"></a>    <span class="pp">@</span><span class="cf">else</span></span>
-<span id="cb21-9"><a href="#cb21-9" aria-label="9"></a>        <span class="op">&lt;</span>ul<span class="op">&gt;</span></span>
-<span id="cb21-10"><a href="#cb21-10" aria-label="10"></a>            <span class="pp">@</span><span class="cf">foreach</span> (<span class="va">$contactos</span> <span class="kw">as</span> <span class="va">$id</span> =&gt; <span class="va">$c</span>)</span>
-<span id="cb21-11"><a href="#cb21-11" aria-label="11"></a>                <span class="op">&lt;!--</span> Código a sustituir <span class="cn">INI</span> <span class="op">-</span>-&gt;</span>
-<span id="cb21-12"><a href="#cb21-12" aria-label="12"></a>                <span class="op">&lt;</span>li <span class="kw">class</span><span class="op">=</span><span class="st">"{{ </span><span class="va">$loop</span>-&gt;odd<span class="st"> ? 'impar' : 'par' }}"</span><span class="op">&gt;</span></span>
-<span id="cb21-13"><a href="#cb21-13" aria-label="13"></a>                    {{ <span class="va">$loop</span>-&gt;iteration }}<span class="op">.</span></span>
-<span id="cb21-14"><a href="#cb21-14" aria-label="14"></a>                    <span class="op">&lt;</span>article <span class="kw">class</span><span class="op">=</span><span class="st">"tarjeta"</span><span class="op">&gt;</span></span>
-<span id="cb21-15"><a href="#cb21-15" aria-label="15"></a>                        <span class="op">&lt;</span>a href<span class="op">=</span><span class="st">"{{ route('contactos.show', </span><span class="va">$id</span><span class="st">) }}"</span><span class="op">&gt;</span></span>
-<span id="cb21-16"><a href="#cb21-16" aria-label="16"></a>                            <span class="op">&lt;</span>strong<span class="op">&gt;</span>{{ <span class="va">$c</span>[<span class="st">'nombre'</span>] }}<span class="op">&lt;/</span>strong<span class="op">&gt;</span></span>
-<span id="cb21-17"><a href="#cb21-17" aria-label="17"></a>                        <span class="op">&lt;/</span>a<span class="op">&gt;</span></span>
-<span id="cb21-18"><a href="#cb21-18" aria-label="18"></a>                        ({{ <span class="va">$c</span>[<span class="st">'tlf'</span>] }})</span>
-<span id="cb21-19"><a href="#cb21-19" aria-label="19"></a>                    <span class="op">&lt;/</span>article<span class="op">&gt;</span></span>
-<span id="cb21-20"><a href="#cb21-20" aria-label="20"></a>                <span class="op">&lt;/</span>li<span class="op">&gt;</span></span>
-<span id="cb21-21"><a href="#cb21-21" aria-label="21"></a>                <span class="op">&lt;!--</span> Código a sustituir <span class="cn">FIN</span> <span class="op">-</span>-&gt;</span>
-<span id="cb21-22"><a href="#cb21-22" aria-label="22"></a>            <span class="pp">@</span><span class="cf">endforeach</span></span>
-<span id="cb21-23"><a href="#cb21-23" aria-label="23"></a>        <span class="op">&lt;/</span>ul<span class="op">&gt;</span></span>
-<span id="cb21-24"><a href="#cb21-24" aria-label="24"></a>    <span class="pp">@</span><span class="cf">endif</span></span>
-<span id="cb21-25"><a href="#cb21-25" aria-label="25"></a>    <span class="op">&lt;!--</span> Listado <span class="cn">FIN</span> <span class="op">-</span>-&gt;</span>
-<span id="cb21-26"><a href="#cb21-26" aria-label="26"></a></span>
-<span id="cb21-27"><a href="#cb21-27" aria-label="27"></a><span class="op">&lt;/</span>x<span class="op">-</span>layout<span class="op">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Después</strong> (fíjate en los dos puntos para pasar variables PHP):</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb22-1"><a href="#cb22-1" aria-label="1"></a>{{<span class="op">--</span> resources<span class="op">/</span>views<span class="op">/</span>contactos<span class="op">/</span>index<span class="op">.</span>blade<span class="op">.</span>php <span class="op">--</span>}}</span>
 <span id="cb22-2"><a href="#cb22-2" aria-label="2"></a><span class="op">&lt;</span>x<span class="op">-</span>layout titulo<span class="op">=</span><span class="st">"Listado de contactos"</span><span class="op">&gt;</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-label="3"></a>    <span class="op">&lt;</span>h1<span class="op">&gt;</span>Agenda ({{ <span class="fu">count</span>(<span class="va">$contactos</span>) }})<span class="op">&lt;/</span>h1<span class="op">&gt;</span></span>
@@ -1021,30 +1003,79 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb22-8"><a href="#cb22-8" aria-label="8"></a>    <span class="pp">@</span><span class="cf">else</span></span>
 <span id="cb22-9"><a href="#cb22-9" aria-label="9"></a>        <span class="op">&lt;</span>ul<span class="op">&gt;</span></span>
 <span id="cb22-10"><a href="#cb22-10" aria-label="10"></a>            <span class="pp">@</span><span class="cf">foreach</span> (<span class="va">$contactos</span> <span class="kw">as</span> <span class="va">$id</span> =&gt; <span class="va">$c</span>)</span>
-<span id="cb22-11"><a href="#cb22-11" aria-label="11"></a>                <span class="op">&lt;!--</span> Código sustituido <span class="cn">INI</span> <span class="op">-</span>-&gt;</span>
-<span id="cb22-12"><a href="#cb22-12" aria-label="12"></a>                <span class="op">&lt;</span>li <span class="kw">class</span><span class="op">=</span><span class="st">"{{ </span><span class="va">$loop</span>-&gt;odd<span class="st"> ? 'impar' : 'par' }}"</span><span class="op">&gt;</span></span>
-<span id="cb22-13"><a href="#cb22-13" aria-label="13"></a>                    {{ <span class="va">$loop</span>-&gt;iteration }}<span class="op">.</span></span>
-<span id="cb22-14"><a href="#cb22-14" aria-label="14"></a>                    <span class="op">&lt;</span>x<span class="op">-</span>tarjeta <span class="ot">:</span>id<span class="op">=</span><span class="st">"</span><span class="va">$id</span><span class="st">"</span> <span class="ot">:</span>nombre<span class="op">=</span><span class="st">"</span><span class="va">$c</span>[<span class="er">'</span><span class="st">nombre']"</span> <span class="ot">:</span>tlf<span class="op">=</span><span class="st">"</span><span class="va">$c</span>[<span class="er">'</span><span class="st">tlf']"</span> <span class="op">/&gt;</span></span>
-<span id="cb22-15"><a href="#cb22-15" aria-label="15"></a>                <span class="op">&lt;/</span>li<span class="op">&gt;</span></span>
-<span id="cb22-16"><a href="#cb22-16" aria-label="16"></a>                <span class="op">&lt;!--</span> Código sustituido <span class="cn">FIN</span> <span class="op">-</span>-&gt;</span>
-<span id="cb22-17"><a href="#cb22-17" aria-label="17"></a>            <span class="pp">@</span><span class="cf">endforeach</span></span>
-<span id="cb22-18"><a href="#cb22-18" aria-label="18"></a>        <span class="op">&lt;/</span>ul<span class="op">&gt;</span></span>
-<span id="cb22-19"><a href="#cb22-19" aria-label="19"></a>    <span class="pp">@</span><span class="cf">endif</span></span>
-<span id="cb22-20"><a href="#cb22-20" aria-label="20"></a>    <span class="op">&lt;!--</span> Listado <span class="cn">FIN</span> <span class="op">-</span>-&gt;</span>
-<span id="cb22-21"><a href="#cb22-21" aria-label="21"></a></span>
-<span id="cb22-22"><a href="#cb22-22" aria-label="22"></a><span class="op">&lt;/</span>x<span class="op">-</span>layout<span class="op">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb22-11"><a href="#cb22-11" aria-label="11"></a>                <span class="op">&lt;</span>li <span class="kw">class</span><span class="op">=</span><span class="st">"{{ </span><span class="va">$loop</span>-&gt;odd<span class="st"> ? 'impar' : 'par' }}"</span><span class="op">&gt;</span></span>
+<span id="cb22-12"><a href="#cb22-12" aria-label="12"></a>                    {{ <span class="va">$loop</span>-&gt;iteration }}<span class="op">.</span></span>
+<span id="cb22-13"><a href="#cb22-13" aria-label="13"></a>                <span class="op">&lt;!--</span> Código a sustituir <span class="cn">INI</span> <span class="op">-</span>-&gt;                    </span>
+<span id="cb22-14"><a href="#cb22-14" aria-label="14"></a>                    <span class="op">&lt;</span>article <span class="kw">class</span><span class="op">=</span><span class="st">"tarjeta"</span><span class="op">&gt;</span></span>
+<span id="cb22-15"><a href="#cb22-15" aria-label="15"></a>                        <span class="op">&lt;</span>a href<span class="op">=</span><span class="st">"{{ route('contactos.show', </span><span class="va">$id</span><span class="st">) }}"</span><span class="op">&gt;</span></span>
+<span id="cb22-16"><a href="#cb22-16" aria-label="16"></a>                            <span class="op">&lt;</span>strong<span class="op">&gt;</span>{{ <span class="va">$c</span>[<span class="st">'nombre'</span>] }}<span class="op">&lt;/</span>strong<span class="op">&gt;</span></span>
+<span id="cb22-17"><a href="#cb22-17" aria-label="17"></a>                        <span class="op">&lt;/</span>a<span class="op">&gt;</span></span>
+<span id="cb22-18"><a href="#cb22-18" aria-label="18"></a>                        ({{ <span class="va">$c</span>[<span class="st">'tlf'</span>] }})</span>
+<span id="cb22-19"><a href="#cb22-19" aria-label="19"></a>                    <span class="op">&lt;/</span>article<span class="op">&gt;</span></span>
+<span id="cb22-20"><a href="#cb22-20" aria-label="20"></a>                <span class="op">&lt;!--</span> Código a sustituir <span class="cn">FIN</span> <span class="op">-</span>-&gt;                    </span>
+<span id="cb22-21"><a href="#cb22-21" aria-label="21"></a>                <span class="op">&lt;/</span>li<span class="op">&gt;</span></span>
+<span id="cb22-22"><a href="#cb22-22" aria-label="22"></a>            <span class="pp">@</span><span class="cf">endforeach</span></span>
+<span id="cb22-23"><a href="#cb22-23" aria-label="23"></a>        <span class="op">&lt;/</span>ul<span class="op">&gt;</span></span>
+<span id="cb22-24"><a href="#cb22-24" aria-label="24"></a>    <span class="pp">@</span><span class="cf">endif</span></span>
+<span id="cb22-25"><a href="#cb22-25" aria-label="25"></a>    <span class="op">&lt;!--</span> Listado <span class="cn">FIN</span> <span class="op">-</span>-&gt;</span>
+<span id="cb22-26"><a href="#cb22-26" aria-label="26"></a></span>
+<span id="cb22-27"><a href="#cb22-27" aria-label="27"></a><span class="op">&lt;/</span>x<span class="op">-</span>layout<span class="op">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Después</strong> (fíjate en los dos puntos para pasar variables PHP):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb23-1"><a href="#cb23-1" aria-label="1"></a>{{<span class="op">--</span> resources<span class="op">/</span>views<span class="op">/</span>contactos<span class="op">/</span>index<span class="op">.</span>blade<span class="op">.</span>php <span class="op">--</span>}}</span>
+<span id="cb23-2"><a href="#cb23-2" aria-label="2"></a><span class="op">&lt;</span>x<span class="op">-</span>layout titulo<span class="op">=</span><span class="st">"Listado de contactos"</span><span class="op">&gt;</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-label="3"></a>    <span class="op">&lt;</span>h1<span class="op">&gt;</span>Agenda ({{ <span class="fu">count</span>(<span class="va">$contactos</span>) }})<span class="op">&lt;/</span>h1<span class="op">&gt;</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-label="4"></a></span>
+<span id="cb23-5"><a href="#cb23-5" aria-label="5"></a>    <span class="op">&lt;!--</span> Listado <span class="cn">INI</span> <span class="op">-</span>-&gt;</span>
+<span id="cb23-6"><a href="#cb23-6" aria-label="6"></a>    <span class="pp">@</span><span class="cf">if</span> (<span class="kw">empty</span>(<span class="va">$contactos</span>))</span>
+<span id="cb23-7"><a href="#cb23-7" aria-label="7"></a>        <span class="op">&lt;</span>p<span class="op">&gt;</span>No hay contactos todavía<span class="op">.&lt;/</span>p<span class="op">&gt;</span></span>
+<span id="cb23-8"><a href="#cb23-8" aria-label="8"></a>    <span class="pp">@</span><span class="cf">else</span></span>
+<span id="cb23-9"><a href="#cb23-9" aria-label="9"></a>        <span class="op">&lt;</span>ul<span class="op">&gt;</span></span>
+<span id="cb23-10"><a href="#cb23-10" aria-label="10"></a>            <span class="pp">@</span><span class="cf">foreach</span> (<span class="va">$contactos</span> <span class="kw">as</span> <span class="va">$id</span> =&gt; <span class="va">$c</span>)</span>
+<span id="cb23-11"><a href="#cb23-11" aria-label="11"></a>                <span class="op">&lt;</span>li <span class="kw">class</span><span class="op">=</span><span class="st">"{{ </span><span class="va">$loop</span>-&gt;odd<span class="st"> ? 'impar' : 'par' }}"</span><span class="op">&gt;</span></span>
+<span id="cb23-12"><a href="#cb23-12" aria-label="12"></a>                    {{ <span class="va">$loop</span>-&gt;iteration }}<span class="op">.</span></span>
+<span id="cb23-13"><a href="#cb23-13" aria-label="13"></a>                <span class="op">&lt;!--</span> Código sustituido <span class="cn">INI</span> <span class="op">-</span>-&gt;</span>
+<span id="cb23-14"><a href="#cb23-14" aria-label="14"></a>                    <span class="op">&lt;</span>x<span class="op">-</span>tarjeta <span class="ot">:</span>id<span class="op">=</span><span class="st">"</span><span class="va">$id</span><span class="st">"</span> <span class="ot">:</span>nombre<span class="op">=</span><span class="st">"</span><span class="va">$c</span>[<span class="er">'</span><span class="st">nombre']"</span> <span class="ot">:</span>tlf<span class="op">=</span><span class="st">"</span><span class="va">$c</span>[<span class="er">'</span><span class="st">tlf']"</span> <span class="op">/&gt;</span></span>
+<span id="cb23-15"><a href="#cb23-15" aria-label="15"></a>                <span class="op">&lt;!--</span> Código sustituido <span class="cn">FIN</span> <span class="op">-</span>-&gt;</span>
+<span id="cb23-16"><a href="#cb23-16" aria-label="16"></a>                <span class="op">&lt;/</span>li<span class="op">&gt;</span></span>
+<span id="cb23-17"><a href="#cb23-17" aria-label="17"></a>            <span class="pp">@</span><span class="cf">endforeach</span></span>
+<span id="cb23-18"><a href="#cb23-18" aria-label="18"></a>        <span class="op">&lt;/</span>ul<span class="op">&gt;</span></span>
+<span id="cb23-19"><a href="#cb23-19" aria-label="19"></a>    <span class="pp">@</span><span class="cf">endif</span></span>
+<span id="cb23-20"><a href="#cb23-20" aria-label="20"></a>    <span class="op">&lt;!--</span> Listado <span class="cn">FIN</span> <span class="op">-</span>-&gt;</span>
+<span id="cb23-21"><a href="#cb23-21" aria-label="21"></a></span>
+<span id="cb23-22"><a href="#cb23-22" aria-label="22"></a><span class="op">&lt;/</span>x<span class="op">-</span>layout<span class="op">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Cada atributo de <code>&lt;x-tarjeta&gt;</code> es una <strong>prop</strong>, y los dos puntos marcan la diferencia:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Escribes</th>
+<th>Blade entiende</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>nombre="Aitana"</code></td>
+<td>el texto <code>Aitana</code></td>
+</tr>
+<tr class="even">
+<td><code>:nombre="$c['nombre']"</code></td>
+<td>el valor de la expresión PHP <code>$c['nombre']</code></td>
+</tr>
+</tbody>
+</table>
 <p><strong>HTML resultante</strong> para el primer contacto (idéntico “con” y “sin” componente):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb23-1"><a href="#cb23-1" aria-label="1"></a><span class="dt">&lt;</span><span class="kw">li</span><span class="ot"> class</span><span class="op">=</span><span class="st">"impar"</span><span class="dt">&gt;</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-label="2"></a>    1.</span>
-<span id="cb23-3"><a href="#cb23-3" aria-label="3"></a>    <span class="dt">&lt;</span><span class="kw">article</span><span class="ot"> class</span><span class="op">=</span><span class="st">"tarjeta"</span><span class="dt">&gt;</span></span>
-<span id="cb23-4"><a href="#cb23-4" aria-label="4"></a>        <span class="dt">&lt;</span><span class="kw">a</span><span class="ot"> href</span><span class="op">=</span><span class="st">"http://localhost:8000/contactos/1"</span><span class="dt">&gt;</span></span>
-<span id="cb23-5"><a href="#cb23-5" aria-label="5"></a>            <span class="dt">&lt;</span><span class="kw">strong</span><span class="dt">&gt;</span>Aitana<span class="dt">&lt;/</span><span class="kw">strong</span><span class="dt">&gt;</span></span>
-<span id="cb23-6"><a href="#cb23-6" aria-label="6"></a>        <span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span></span>
-<span id="cb23-7"><a href="#cb23-7" aria-label="7"></a>        (600111222)</span>
-<span id="cb23-8"><a href="#cb23-8" aria-label="8"></a>    <span class="dt">&lt;/</span><span class="kw">article</span><span class="dt">&gt;</span></span>
-<span id="cb23-9"><a href="#cb23-9" aria-label="9"></a><span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Un <code>&lt;article&gt;</code> es un elemento de bloque, así que el número y la tarjeta saldrían en líneas distintas. Para dejarlos en la misma línea, añade esta regla a <code>public/css/app.css</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode numberSource css number-lines code-with-copy"><code class="sourceCode css"><span id="cb24-1"><a href="#cb24-1" aria-label="1"></a><span class="fu">.tarjeta</span> { <span class="kw">display</span><span class="ch">:</span> <span class="dv">inline</span><span class="op">;</span> }</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode numberSource html number-lines code-with-copy"><code class="sourceCode html"><span id="cb24-1"><a href="#cb24-1" aria-label="1"></a><span class="dt">&lt;</span><span class="kw">li</span><span class="ot"> class</span><span class="op">=</span><span class="st">"impar"</span><span class="dt">&gt;</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-label="2"></a>    1.</span>
+<span id="cb24-3"><a href="#cb24-3" aria-label="3"></a>    <span class="dt">&lt;</span><span class="kw">article</span><span class="ot"> class</span><span class="op">=</span><span class="st">"tarjeta"</span><span class="dt">&gt;</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-label="4"></a>        <span class="dt">&lt;</span><span class="kw">a</span><span class="ot"> href</span><span class="op">=</span><span class="st">"http://localhost:8000/contactos/1"</span><span class="dt">&gt;</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-label="5"></a>            <span class="dt">&lt;</span><span class="kw">strong</span><span class="dt">&gt;</span>Aitana<span class="dt">&lt;/</span><span class="kw">strong</span><span class="dt">&gt;</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-label="6"></a>        <span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-label="7"></a>        (600111222)</span>
+<span id="cb24-8"><a href="#cb24-8" aria-label="8"></a>    <span class="dt">&lt;/</span><span class="kw">article</span><span class="dt">&gt;</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-label="9"></a><span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1057,7 +1088,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="callout-body-container callout-body">
 <p>El componente te ahorra código y el resultado en pantalla es idéntico. La tarjeta escrita a mano son 7 líneas que habría que repetir en cada vista que mostrara un contacto.</p>
 <p>Con el componente está en un solo fichero (<code>tarjeta.blade.php</code>) y se usa con una línea. Si mañana cambia el diseño de la tarjeta, lo cambias en un sitio y se actualizan todas las vistas.</p>
-<p><code>$loop</code> solo existe dentro del <code>@foreach</code> que lo genera, no dentro del componente al que llamas. Por eso la numeración y la clase par/impar se quedan en el <code>&lt;li&gt;</code>, fuera de <code>&lt;x-tarjeta&gt;</code>. Si el componente las necesitara, pásalas como props (<code>:numero="$loop-&gt;iteration"</code>).</p>
+<p><code>$loop</code> solo existe dentro del <code>@foreach</code>, no dentro del componente: por eso la numeración y la clase par/impar se quedan en el <code>&lt;li&gt;</code>, fuera de <code>&lt;x-tarjeta&gt;</code>.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -1103,7 +1134,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Crea el componente <code>&lt;x-layout&gt;</code> de la aplicación (cabecera, menú: Catálogo, Mi solicitud, Acerca de; y pie).</p></li>
 </ol>
 <p>El enlace “Mi solicitud” todavía no puede usar <code>route()</code>: su ruta se crea en el EJ4. De momento escríbelo como <code>&lt;a href="#"&gt;Mi solicitud&lt;/a&gt;</code> y cámbialo cuando llegues al EJ4.</p>
-<p>Además, un componente <code>&lt;x-videojuego&gt;</code> que reciba las <code>props</code> del videojuego y muestre de forma visualmente distinta los disponibles y los prestados.</p>
+<p>El enlace “Acerca de” sí puede usar <code>route()</code>, por tanto, crea su ruta y su vista con el mismo layout, con un enlace para volver al catálogo (como has hecho en la agenda).</p>
+<p>Además, un componente <code>&lt;x-videojuego&gt;</code> que reciba las <code>props</code> del videojuego y muestre de forma visualmente distinta los disponibles y los prestados (por ejemplo, con un <code>public/css/app.css</code> enlazado desde <code>&lt;x-layout&gt;</code> (como en la agenda).</p>
 <ol start="4" type="1">
 <li><p>En el listado, usa <code>$loop</code> para numerar los videojuegos y al menos otra directiva de control justificada (por ejemplo, <code>@forelse</code> para el catálogo vacío o un <code>@if</code> que imprima cada género).</p></li>
 <li><p>Para demostrar el escapado automático, añade un videojuego cuyo título sea <code>&lt;script&gt;alert(1)&lt;/script&gt;</code>. Luego, comprueba que no se ejecuta y localiza en el código fuente de la página las entidades <code>&amp;lt;script&amp;gt;</code>.</p></li>
@@ -1119,7 +1151,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>El ejercicio estará correcto si funciona el catálogo con rutas con nombre y restricción, <code>&lt;x-videojuego&gt;</code> distinguiendo estados, caso de “videojuego inexistente”, demo anti-XSS y documentación presentes.</p>
+<p>El ejercicio estará correcto si:</p>
+<ol type="1">
+<li>El catálogo funciona con rutas con nombre y restricción numérica.</li>
+<li><code>&lt;x-videojuego&gt;</code> distingue visualmente los videojuegos disponibles de los prestados.</li>
+<li>La página “Acerca de” usa el mismo layout y tiene un enlace de vuelta al catálogo.</li>
+<li>Está cubierto el caso de “videojuego inexistente”.</li>
+<li>Está la demo anti-XSS.</li>
+<li>Hay documentación (PHPDoc).</li>
+</ol>
 </div>
 </div>
 </div>
