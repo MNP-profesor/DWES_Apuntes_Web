@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-a85f7aadac8c9481322e896b960dc966.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-3ad145df84298d0c3703d3e74062be23.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-86413b382320b0407f25e9f4eaf13116.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-3ad145df84298d0c3703d3e74062be23.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ff34d6637c07ac82fae6e74a6dfb8b68.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e95c5263577609cb47e0925e9417880c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ff34d6637c07ac82fae6e74a6dfb8b68.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -657,10 +657,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-5"><a href="#cb3-5" aria-label="5"></a>        <span class="va">$table</span>-&gt;id()<span class="ot">;</span></span>
 <span id="cb3-6"><a href="#cb3-6" aria-label="6"></a>        <span class="va">$table</span>-&gt;<span class="dt">string</span>(<span class="st">'nombre'</span><span class="ot">,</span> <span class="dv">50</span>)<span class="ot">;</span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-label="7"></a>        <span class="va">$table</span>-&gt;<span class="dt">string</span>(<span class="st">'tlf'</span><span class="ot">,</span> <span class="dv">9</span>)<span class="ot">;</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-label="8"></a>        <span class="va">$table</span>-&gt;<span class="dt">string</span>(<span class="st">'email'</span>)-&gt;nullable()<span class="ot">;</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-label="9"></a>        <span class="va">$table</span>-&gt;timestamps()<span class="ot">;</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-label="10"></a>    })<span class="ot">;</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-label="11"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-8"><a href="#cb3-8" aria-label="8"></a>        <span class="va">$table</span>-&gt;timestamps()<span class="ot">;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-label="9"></a>    })<span class="ot">;</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-label="10"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <ol start="2" type="1">
 <li>Ejecutamos la migración.</li>
 </ol>
@@ -694,7 +693,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-7"><a href="#cb6-7" aria-label="7"></a><span class="kw">class</span> Contacto <span class="kw">extends</span> Model</span>
 <span id="cb6-8"><a href="#cb6-8" aria-label="8"></a>{</span>
 <span id="cb6-9"><a href="#cb6-9" aria-label="9"></a>    <span class="co">/** Campos que se pueden asignar en bloque con create(). */</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-label="10"></a>    <span class="kw">protected</span> <span class="va">$fillable</span> <span class="op">=</span> [<span class="st">'nombre'</span><span class="ot">,</span> <span class="st">'tlf'</span><span class="ot">,</span> <span class="st">'email'</span>]<span class="ot">;</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-label="10"></a>    <span class="kw">protected</span> <span class="va">$fillable</span> <span class="op">=</span> [<span class="st">'nombre'</span><span class="ot">,</span> <span class="st">'tlf'</span>]<span class="ot">;</span></span>
 <span id="cb6-11"><a href="#cb6-11" aria-label="11"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="consultas-desde-la-consola-interactiva-php-artisan-tinker" class="level3">
 <h3 class="anchored" data-anchor-id="consultas-desde-la-consola-interactiva-php-artisan-tinker">Consultas desde la consola interactiva <code>php artisan tinker</code></h3>
@@ -729,7 +728,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         id: 1,
         nombre: "Aitana",
         tlf: "600111222",
-        email: null,
         created_at: "2026-07-24 09:43:39",
         updated_at: "2026-07-24 09:43:39",
       },
@@ -737,7 +735,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         id: 2,
         nombre: "Marc",
         tlf: "600333444",
-        email: null,
         created_at: "2026-07-24 09:43:39",
         updated_at: "2026-07-24 09:43:39",
       },
@@ -750,12 +747,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-label="1"></a><span class="ex">docker</span> compose exec db mysql <span class="at">-uroot</span> <span class="at">-proot</span> agenda</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Ejecutamos cualquier consulta:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb16-1"><a href="#cb16-1" aria-label="1"></a><span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> contactos;</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<pre><code>+----+--------+-----------+-------+---------------------+---------------------+
-| id | nombre | tlf       | email | created_at          | updated_at          |
-+----+--------+-----------+-------+---------------------+---------------------+
-|  1 | Aitana | 600111222 | NULL  | 2026-07-24 09:43:39 | 2026-07-24 09:43:39 |
-|  2 | Marc   | 600333444 | NULL  | 2026-07-24 09:43:39 | 2026-07-24 09:43:39 |
-+----+--------+-----------+-------+---------------------+---------------------+
+<pre><code>+----+--------+-----------+---------------------+---------------------+
+| id | nombre | tlf       | created_at          | updated_at          |
++----+--------+-----------+---------------------+---------------------+
+|  1 | Aitana | 600111222 | 2026-07-24 09:43:39 | 2026-07-24 09:43:39 |
+|  2 | Marc   | 600333444 | 2026-07-24 09:43:39 | 2026-07-24 09:43:39 |
++----+--------+-----------+---------------------+---------------------+
 2 rows in set (0.00 sec)</code></pre>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
