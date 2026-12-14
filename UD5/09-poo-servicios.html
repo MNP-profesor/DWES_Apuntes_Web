@@ -594,10 +594,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul>
-  <li><a href="#clases-de-servicio" id="toc-clases-de-servicio" class="nav-link active" data-scroll-target="#clases-de-servicio">Clases de servicio</a>
+  <li><a href="#services-clases-de-servicio" id="toc-services-clases-de-servicio" class="nav-link active" data-scroll-target="#services-clases-de-servicio">Services (Clases de servicio)</a>
   <ul class="collapse">
   <li><a href="#qué-es-un-servicio-y-para-qué-sirve" id="toc-qué-es-un-servicio-y-para-qué-sirve" class="nav-link" data-scroll-target="#qué-es-un-servicio-y-para-qué-sirve">Qué es un servicio y para qué sirve</a></li>
-  <li><a href="#el-problema-el-controlador-que-crece" id="toc-el-problema-el-controlador-que-crece" class="nav-link" data-scroll-target="#el-problema-el-controlador-que-crece">El problema: el controlador que crece</a></li>
+  <li><a href="#el-problema-real-el-controlador-que-crece" id="toc-el-problema-real-el-controlador-que-crece" class="nav-link" data-scroll-target="#el-problema-real-el-controlador-que-crece">El problema real: el controlador que crece</a></li>
   <li><a href="#crear-la-clase-de-servicio" id="toc-crear-la-clase-de-servicio" class="nav-link" data-scroll-target="#crear-la-clase-de-servicio">Crear la clase de servicio</a></li>
   <li><a href="#inyección-de-dependencias-el-controlador-no-hace-new" id="toc-inyección-de-dependencias-el-controlador-no-hace-new" class="nav-link" data-scroll-target="#inyección-de-dependencias-el-controlador-no-hace-new">Inyección de dependencias: el controlador no hace <code>new</code></a></li>
   </ul></li>
@@ -655,21 +655,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Clases de servicio</strong>: dónde se escribe la lógica de negocio y cómo la usa el controlador.</li>
 <li><strong>Service providers</strong>: cómo decide Laravel qué clase entregar cuando alguien se la pide.</li>
 </ol>
-<section id="clases-de-servicio" class="level2">
-<h2 class="anchored" data-anchor-id="clases-de-servicio">Clases de servicio</h2>
+<section id="services-clases-de-servicio" class="level2">
+<h2 class="anchored" data-anchor-id="services-clases-de-servicio">Services (Clases de servicio)</h2>
 <section id="qué-es-un-servicio-y-para-qué-sirve" class="level3">
 <h3 class="anchored" data-anchor-id="qué-es-un-servicio-y-para-qué-sirve">Qué es un servicio y para qué sirve</h3>
-<p>Un <strong>servicio</strong> es una clase PHP normal (no extiende nada de Laravel) que agrupa las <strong>reglas de negocio</strong> de una parte de la aplicación: buscar, calcular, comprobar límites… Es todo lo que no es recibir la petición (controlador), hablar con la base de datos (modelo) ni pintar HTML (vista). Por convención se guarda en <code>app/Services/</code>, una carpeta que Laravel no crea por defecto: la creas tú junto con el fichero.</p>
+<p>Un <strong>servicio</strong> es una clase PHP normal (no extiende nada de Laravel) que agrupa las <strong>reglas de negocio</strong> de una parte de la aplicación: buscar, calcular, comprobar límites… Es toda función que no es recibir la petición (controlador), hablar con la base de datos (modelo) ni renderizar HTML (vista).</p>
+<p>Por convención se guarda en <code>app/Services/</code>, una <strong>carpeta que Laravel no crea por defecto</strong>, por ello, se crea de forma manual.</p>
 <p>Sirve para tres cosas:</p>
 <ul>
-<li><strong>Controladores delgados</strong>: el controlador coordina (recibe, llama al servicio, devuelve la vista) y no decide.</li>
-<li><strong>Reutilización</strong>: la misma regla se usa desde varios controladores sin copiar código.</li>
+<li><strong>Controladores más ligeros</strong>: el controlador coordina (recibe, llama al servicio, devuelve la vista) y no decide.</li>
+<li><strong>Reutilización de código</strong>: la misma regla se usa desde varios controladores sin copiar código.</li>
 <li><strong>Pruebas más sencillas</strong>: puedes probar una regla llamando a su método, sin simular una petición HTTP entera.</li>
 </ul>
 </section>
-<section id="el-problema-el-controlador-que-crece" class="level3">
-<h3 class="anchored" data-anchor-id="el-problema-el-controlador-que-crece">El problema: el controlador que crece</h3>
-<p>Tu <code>index()</code> puede llegar a realizar diversas funciones. Valida, busca, ordena e imagina que hasta detecta duplicados:</p>
+<section id="el-problema-real-el-controlador-que-crece" class="level3">
+<h3 class="anchored" data-anchor-id="el-problema-real-el-controlador-que-crece">El problema real: el controlador que crece</h3>
+<p>Tu <code>index()</code> puede llegar a realizar diversas funciones. Valida, busca, ordena, y aparte, puedes imaginar también que hasta detecta duplicados:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="co">// ANTES — un controlador que hace demasiado</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-label="2"></a><span class="kw">public</span> <span class="kw">function</span> index(Request <span class="va">$request</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-label="3"></a>{</span>
@@ -681,7 +682,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-9"><a href="#cb1-9" aria-label="9"></a>              -&gt;orderBy(<span class="st">'nombre'</span>)</span>
 <span id="cb1-10"><a href="#cb1-10" aria-label="10"></a>              -&gt;paginate(config(<span class="st">'agenda.por_pagina'</span>))<span class="ot">;</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-label="11"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a>    <span class="co">// detección de teléfonos duplicados (¿esto qué hace aquí?)</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-label="12"></a>    <span class="co">// detección de teléfonos duplicados (¿ES NECESARIO ESTO AQUÍ?)</span></span>
 <span id="cb1-13"><a href="#cb1-13" aria-label="13"></a>    <span class="va">$duplicados</span> <span class="op">=</span> Contacto::select(<span class="st">'tlf'</span>)</span>
 <span id="cb1-14"><a href="#cb1-14" aria-label="14"></a>              -&gt;groupBy(<span class="st">'tlf'</span>)</span>
 <span id="cb1-15"><a href="#cb1-15" aria-label="15"></a>              -&gt;havingRaw(<span class="st">'COUNT(*) &gt; 1'</span>)</span>
@@ -690,7 +691,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-18"><a href="#cb1-18" aria-label="18"></a></span>
 <span id="cb1-19"><a href="#cb1-19" aria-label="19"></a>    <span class="cf">return</span> view(<span class="st">'contactos.index'</span><span class="ot">,</span> <span class="fu">compact</span>(<span class="st">'contactos'</span><span class="ot">,</span> <span class="st">'q'</span><span class="ot">,</span> <span class="st">'duplicados'</span>))<span class="ot">;</span></span>
 <span id="cb1-20"><a href="#cb1-20" aria-label="20"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Funciona, pero incumple el principio de <strong>responsabilidad única</strong> (la S de SOLID): el controlador debería <em>coordinar</em>, no <em>decidir</em>. Cada regla de negocio nueva lo hace crecer aún más, y nada de esto se puede probar sin simular una petición HTTP entera.</p>
+<p>El código anterior funciona, pero incumple el principio de <strong>responsabilidad única</strong> (la S de SOLID): el <strong>controlador</strong> debería <strong>coordinar</strong>, no <strong>decidir</strong>. Cada regla de negocio nueva lo hace crecer aún más, y además, nada de esto se puede probar sin simular una petición HTTP entera.</p>
 </section>
 <section id="crear-la-clase-de-servicio" class="level3">
 <h3 class="anchored" data-anchor-id="crear-la-clase-de-servicio">Crear la clase de servicio</h3>
@@ -700,36 +701,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-3"><a href="#cb2-3" aria-label="3"></a><span class="kw">namespace</span> App\Services<span class="ot">;</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-label="4"></a></span>
 <span id="cb2-5"><a href="#cb2-5" aria-label="5"></a><span class="kw">use</span> App\Models\Contacto<span class="ot">;</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a><span class="co">#use Illuminate\Support\Collection;</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a><span class="kw">use</span> Illuminate\Contracts\Pagination\LengthAwarePaginator<span class="ot">;</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-label="8"></a></span>
-<span id="cb2-9"><a href="#cb2-9" aria-label="9"></a><span class="kw">class</span> AgendaService</span>
-<span id="cb2-10"><a href="#cb2-10" aria-label="10"></a>{</span>
-<span id="cb2-11"><a href="#cb2-11" aria-label="11"></a>    <span class="co">/**</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-label="12"></a><span class="co">     * Busca contactos por nombre, ordenados alfabéticamente.</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-label="13"></a><span class="co">     */</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-label="14"></a>    <span class="kw">public</span> <span class="kw">function</span> buscar(<span class="dt">string</span> <span class="va">$q</span>)<span class="ot">:</span> LengthAwarePaginator <span class="co">//Antes Collection</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-label="15"></a>    {</span>
-<span id="cb2-16"><a href="#cb2-16" aria-label="16"></a>        <span class="cf">return</span> Contacto::when(<span class="va">$q</span> <span class="op">!==</span> <span class="st">''</span><span class="ot">,</span> <span class="kw">fn</span> (<span class="va">$query</span>) =&gt;</span>
-<span id="cb2-17"><a href="#cb2-17" aria-label="17"></a>            <span class="va">$query</span>-&gt;where(<span class="st">'nombre'</span><span class="ot">,</span> <span class="st">'like'</span><span class="ot">,</span> <span class="st">"%</span><span class="va">$q</span><span class="st">%"</span>))</span>
-<span id="cb2-18"><a href="#cb2-18" aria-label="18"></a>                  -&gt;orderBy(<span class="st">'nombre'</span>)</span>
-<span id="cb2-19"><a href="#cb2-19" aria-label="19"></a>                  -&gt;paginate(config(<span class="st">'agenda.por_pagina'</span>))<span class="ot">;</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-label="20"></a>    }</span>
-<span id="cb2-21"><a href="#cb2-21" aria-label="21"></a></span>
-<span id="cb2-22"><a href="#cb2-22" aria-label="22"></a>    <span class="co">/**</span></span>
-<span id="cb2-23"><a href="#cb2-23" aria-label="23"></a><span class="co">     * Teléfonos que aparecen en más de un contacto.</span></span>
-<span id="cb2-24"><a href="#cb2-24" aria-label="24"></a><span class="co">     *</span></span>
-<span id="cb2-25"><a href="#cb2-25" aria-label="25"></a><span class="co">     * </span><span class="an">@return</span><span class="co"> string[]</span></span>
-<span id="cb2-26"><a href="#cb2-26" aria-label="26"></a><span class="co">     */</span></span>
-<span id="cb2-27"><a href="#cb2-27" aria-label="27"></a>    <span class="kw">public</span> <span class="kw">function</span> duplicados()<span class="ot">:</span> <span class="dt">array</span></span>
-<span id="cb2-28"><a href="#cb2-28" aria-label="28"></a>    {</span>
-<span id="cb2-29"><a href="#cb2-29" aria-label="29"></a>        <span class="cf">return</span> Contacto::select(<span class="st">'tlf'</span>)</span>
-<span id="cb2-30"><a href="#cb2-30" aria-label="30"></a>            -&gt;groupBy(<span class="st">'tlf'</span>)</span>
-<span id="cb2-31"><a href="#cb2-31" aria-label="31"></a>            -&gt;havingRaw(<span class="st">'COUNT(*) &gt; 1'</span>)</span>
-<span id="cb2-32"><a href="#cb2-32" aria-label="32"></a>            -&gt;pluck(<span class="st">'tlf'</span>)</span>
-<span id="cb2-33"><a href="#cb2-33" aria-label="33"></a>            -&gt;all()<span class="ot">;</span></span>
-<span id="cb2-34"><a href="#cb2-34" aria-label="34"></a>    }</span>
-<span id="cb2-35"><a href="#cb2-35" aria-label="35"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a><span class="kw">use</span> Illuminate\Contracts\Pagination\LengthAwarePaginator<span class="ot">;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-label="8"></a><span class="kw">class</span> AgendaService</span>
+<span id="cb2-9"><a href="#cb2-9" aria-label="9"></a>{</span>
+<span id="cb2-10"><a href="#cb2-10" aria-label="10"></a>    <span class="co">/**</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-label="11"></a><span class="co">     * Busca contactos por nombre, ordenados alfabéticamente.</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-label="12"></a><span class="co">     */</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-label="13"></a>    <span class="kw">public</span> <span class="kw">function</span> buscar(<span class="dt">string</span> <span class="va">$q</span>)<span class="ot">:</span> LengthAwarePaginator <span class="co">//Es el tipo de dato devuelto por paginate(...)</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-label="14"></a>    {</span>
+<span id="cb2-15"><a href="#cb2-15" aria-label="15"></a>        <span class="cf">return</span> Contacto::when(<span class="va">$q</span> <span class="op">!==</span> <span class="st">''</span><span class="ot">,</span> <span class="kw">fn</span> (<span class="va">$query</span>) =&gt;</span>
+<span id="cb2-16"><a href="#cb2-16" aria-label="16"></a>            <span class="va">$query</span>-&gt;where(<span class="st">'nombre'</span><span class="ot">,</span> <span class="st">'like'</span><span class="ot">,</span> <span class="st">"%</span><span class="va">$q</span><span class="st">%"</span>))</span>
+<span id="cb2-17"><a href="#cb2-17" aria-label="17"></a>                  -&gt;orderBy(<span class="st">'nombre'</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-label="18"></a>                  -&gt;paginate(config(<span class="st">'agenda.por_pagina'</span>))<span class="ot">;</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-label="19"></a>    }</span>
+<span id="cb2-20"><a href="#cb2-20" aria-label="20"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-label="21"></a>    <span class="co">/**</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-label="22"></a><span class="co">     * Teléfonos que aparecen en más de un contacto.</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-label="23"></a><span class="co">     *</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-label="24"></a><span class="co">     * </span><span class="an">@return</span><span class="co"> string[]</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-label="25"></a><span class="co">     */</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-label="26"></a>    <span class="kw">public</span> <span class="kw">function</span> duplicados()<span class="ot">:</span> <span class="dt">array</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-label="27"></a>    {</span>
+<span id="cb2-28"><a href="#cb2-28" aria-label="28"></a>        <span class="cf">return</span> Contacto::select(<span class="st">'tlf'</span>)</span>
+<span id="cb2-29"><a href="#cb2-29" aria-label="29"></a>            -&gt;groupBy(<span class="st">'tlf'</span>)</span>
+<span id="cb2-30"><a href="#cb2-30" aria-label="30"></a>            -&gt;havingRaw(<span class="st">'COUNT(*) &gt; 1'</span>)</span>
+<span id="cb2-31"><a href="#cb2-31" aria-label="31"></a>            -&gt;pluck(<span class="st">'tlf'</span>)</span>
+<span id="cb2-32"><a href="#cb2-32" aria-label="32"></a>            -&gt;all()<span class="ot">;</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-label="33"></a>    }</span>
+<span id="cb2-34"><a href="#cb2-34" aria-label="34"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="inyección-de-dependencias-el-controlador-no-hace-new" class="level3">
 <h3 class="anchored" data-anchor-id="inyección-de-dependencias-el-controlador-no-hace-new">Inyección de dependencias: el controlador no hace <code>new</code></h3>
@@ -747,30 +747,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-11"><a href="#cb3-11" aria-label="11"></a>        <span class="st">'duplicados'</span> =&gt; <span class="va">$servicio</span>-&gt;duplicados()<span class="ot">,</span></span>
 <span id="cb3-12"><a href="#cb3-12" aria-label="12"></a>    ])<span class="ot">;</span></span>
 <span id="cb3-13"><a href="#cb3-13" aria-label="13"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Fíjate en que <strong>nadie escribe <code>new AgendaService()</code></strong>. Laravel ve el tipo <code>AgendaService</code> en el parámetro, crea la instancia y la pasa al método. Eso se llama <strong>inyección de dependencias</strong>: la dependencia (el servicio) llega <em>desde fuera</em> en vez de crearla el propio controlador. Quien la crea es el <strong>contenedor de servicios</strong> de Laravel, una especie de fábrica que sabe construir las clases que se le piden por su tipo.</p>
-<p>La ventaja es el desacoplamiento: el controlador no sabe (ni le importa) cómo se construye el servicio, solo que tiene un <code>buscar()</code> y un <code>duplicados()</code>. Además, al ser una clase sencilla, sin datos en el constructor, el contenedor la construye él solo, sin ninguna configuración.</p>
+<p>Fíjate en que <strong>nadie escribe <code>new AgendaService()</code></strong>. Laravel ve el tipo <code>AgendaService</code> en el parámetro, crea la instancia y la pasa al método. Eso se llama <strong>inyección de dependencias</strong>.</p>
+<p>La dependencia (el servicio) llega <em>desde fuera</em> en vez de crearla el propio controlador. Quien la crea es el <strong>contenedor de servicios</strong> de Laravel, una especie de fábrica que sabe construir las clases que se le piden por su tipo.</p>
+<p>La ventaja es el <strong>desacoplamiento</strong>: el controlador no sabe (ni le importa) cómo se construye el servicio, solo que tiene un <code>buscar()</code> y un <code>duplicados()</code>.</p>
 </section>
 </section>
 <section id="service-providers" class="level2">
 <h2 class="anchored" data-anchor-id="service-providers">Service Providers</h2>
 <section id="qué-es-un-provider-y-para-qué-sirve" class="level3">
 <h3 class="anchored" data-anchor-id="qué-es-un-provider-y-para-qué-sirve">Qué es un provider y para qué sirve</h3>
-<p>Un <strong>service provider</strong> es la clase donde le explicas al contenedor <em>cómo</em> construir algo o <em>qué clase entregar</em> cuando se la piden. Es el punto de arranque de la aplicación: al iniciarse, Laravel recorre todos los providers activos y ejecuta sus métodos. Así se conecta todo lo que Laravel trae de serie (rutas, sesiones, base de datos…) y así conectarás tú tus propios servicios.</p>
+<p>Un <strong>service provider</strong> es la clase donde le explicas al contenedor <strong>cómo construir</strong> algo o <strong>qué clase entregar</strong> cuando se la piden. <strong>Es el punto de arranque de la aplicación:</strong> al iniciarse, Laravel recorre todos los providers activos y ejecuta sus métodos.</p>
+<p>Así se conecta todo lo que Laravel trae de serie (rutas, sesiones, base de datos…) y así conectarás tú tus propios servicios.</p>
 <p>Un provider tiene dos métodos:</p>
 <ul>
-<li><code>register()</code>: aquí le dices al contenedor <strong>qué entregar</strong> (con <code>bind()</code> o <code>singleton()</code>). Solo se registra; no uses aquí otros servicios, porque todavía pueden no estar listos.</li>
-<li><code>boot()</code>: se ejecuta cuando <strong>todos</strong> los providers ya están registrados, así que aquí sí puedes apoyarte en otros servicios. En esta unidad solo usaremos <code>register()</code>.</li>
+<li><p><code>register()</code>: aquí le dices al contenedor <strong>qué entregar</strong> (con <code>bind()</code> o <code>singleton()</code>). Solo se registra; no uses aquí otros servicios, porque todavía pueden no estar listos.</p></li>
+<li><p><code>boot()</code>: se ejecuta cuando <strong>todos</strong> los providers ya están registrados, así que aquí sí puedes apoyarte en otros servicios. En esta unidad solo usaremos <code>register()</code>.</p></li>
 </ul>
-<p>No lo necesitas siempre. <code>AgendaService</code> funciona sin provider; lo necesitas cuando:</p>
+<p>No necesitas siempre el provider. <code>AgendaService</code> funciona sin él, pero sí lo necesitas cuando:</p>
 <ul>
-<li>quieres que, al pedir una clase, se entregue <strong>otra</strong> distinta (una alternativa, o una falsa en las pruebas);</li>
-<li>la clase necesita datos para construirse que el contenedor no puede adivinar;</li>
-<li>quieres compartir una única instancia entre todos los que la piden.</li>
+<li>Quieres que, al pedir una clase, se entregue <strong>otra</strong> distinta (una alternativa, o una específica creada por ti para las pruebas).</li>
+<li>Quieres compartir una única instancia entre todos los que la piden.</li>
 </ul>
 </section>
 <section id="dónde-están-los-providers-y-cómo-crear-uno" class="level3">
 <h3 class="anchored" data-anchor-id="dónde-están-los-providers-y-cómo-crear-uno">Dónde están los providers y cómo crear uno</h3>
-<p>Laravel ya te crea un provider por defecto, <code>app/Providers/AppServiceProvider.php</code>, con los dos métodos vacíos. Los providers activos se listan en <code>bootstrap/providers.php</code>:</p>
+<p>Laravel ya te crea un provider por defecto, <code>app/Providers/AppServiceProvider.php</code>, con los dos métodos (<code>register()</code> y <code>boot()</code>) vacíos.</p>
+<p>Los providers activos se listan en <code>bootstrap/providers.php</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="co">// bootstrap/providers.php</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-label="2"></a><span class="cf">return</span> [</span>
 <span id="cb4-3"><a href="#cb4-3" aria-label="3"></a>    App\Providers\AppServiceProvider::<span class="kw">class</span><span class="ot">,</span></span>
@@ -804,7 +806,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="bind-entregar-otra-implementación-sin-tocar-el-controlador" class="level3">
 <h3 class="anchored" data-anchor-id="bind-entregar-otra-implementación-sin-tocar-el-controlador"><code>bind()</code>: entregar otra implementación sin tocar el controlador</h3>
-<p>Supón que quieres una versión alternativa del servicio, por ejemplo, que ordene por fecha de alta (<code>created_at</code>). Primero creas la clase, que <strong>extiende</strong> a la original y solo cambia lo que difiere:</p>
+<p>Supón que quieres una versión alternativa del servicio de búsqueda, por ejemplo, que ordene por fecha de alta (<code>created_at</code>) en vez de por nombre. Primero creas la clase, que <strong>extiende a la original</strong> y <strong>solo cambia lo que difiere</strong>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="kw">&lt;?php</span> <span class="co">// app/Services/AgendaPorFechaService.php</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-label="2"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-label="3"></a><span class="kw">namespace</span> App\Services<span class="ot">;</span></span>
@@ -812,7 +814,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-5"><a href="#cb7-5" aria-label="5"></a><span class="kw">use</span> App\Models\Contacto<span class="ot">;</span></span>
 <span id="cb7-6"><a href="#cb7-6" aria-label="6"></a><span class="kw">use</span> Illuminate\Contracts\Pagination\LengthAwarePaginator<span class="ot">;</span></span>
 <span id="cb7-7"><a href="#cb7-7" aria-label="7"></a></span>
-<span id="cb7-8"><a href="#cb7-8" aria-label="8"></a><span class="kw">class</span> AgendaPorFechaService <span class="kw">extends</span> AgendaService</span>
+<span id="cb7-8"><a href="#cb7-8" aria-label="8"></a><span class="kw">class</span> AgendaPorFechaService <span class="kw">extends</span> AgendaService <span class="co">// &lt;--- Muy importante extender de la original</span></span>
 <span id="cb7-9"><a href="#cb7-9" aria-label="9"></a>{</span>
 <span id="cb7-10"><a href="#cb7-10" aria-label="10"></a>    <span class="co">/**</span></span>
 <span id="cb7-11"><a href="#cb7-11" aria-label="11"></a><span class="co">     * Busca contactos por nombre, ordenados por fecha de alta y paginados.</span></span>
@@ -865,25 +867,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>Por nombre</td>
 <td>Por fecha de alta</td>
 </tr>
-<tr class="even">
-<td>Líneas modificadas en el controlador</td>
-<td></td>
-<td><strong>0</strong></td>
-</tr>
 </tbody>
 </table>
-<p>El controlador sigue pidiendo <code>AgendaService</code>, pero recibe otra clase, y funciona porque <code>AgendaPorFechaService</code> <strong>es</strong> un <code>AgendaService</code> (lo extiende) y, por tanto, tiene los mismos métodos. Esa es la utilidad real de la inyección de dependencias: puedes <strong>sustituir una clase por otra</strong>, por ejemplo una alternativa con otro comportamiento o una versión falsa al hacer pruebas, sin tocar el código que la usa.</p>
+<p>El controlador sigue pidiendo <code>AgendaService</code>, pero recibe otra clase, y funciona porque <code>AgendaPorFechaService</code> <strong>es</strong> un <code>AgendaService</code> (lo extiende) y, por tanto, tiene los mismos métodos.</p>
+<p>Esa es la utilidad de la inyección de dependencias: puedes <strong>sustituir una clase por otra</strong> sin tocar el código que la usa.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Nota
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <p><code>bind()</code> crea una instancia <strong>nueva</strong> cada vez que se pide el servicio. Si en cambio quieres una única instancia compartida durante toda la petición, usa <code>singleton()</code>, con la misma sintaxis:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb9-1"><a href="#cb9-1" aria-label="1"></a><span class="va">$this</span>-&gt;app-&gt;singleton(AgendaService::<span class="kw">class</span><span class="ot">,</span> AgendaPorFechaService::<span class="kw">class</span>)<span class="ot">;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Para un servicio sin estado, como el nuestro, ambas formas dan el mismo resultado.</p>
+</div>
+</div>
 </section>
 <section id="comprobación-rápida" class="level3">
 <h3 class="anchored" data-anchor-id="comprobación-rápida">Comprobación rápida</h3>
 <p>Con el <code>bind()</code> ya escrito, abre <code>php artisan tinker</code> (si ya lo tenías abierto, sal con <code>exit</code> y vuelve a entrar para que cargue el cambio). Pídele al contenedor un <code>AgendaService</code> y comprueba qué clase te entrega:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="fu">get_class</span>(app(App\Services\AgendaService::<span class="kw">class</span>))<span class="ot">;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<pre><code>= "App\Services\AgendaPorFechaService"</code></pre>
+<pre><code>= App\Services\AgendaPorFechaService {}</code></pre>
 <p>Pidió <code>AgendaService</code> y recibió <code>AgendaPorFechaService</code>: el <code>bind()</code> funciona. Ahora comprueba la ordenación; los contactos deben salir por fecha de alta, no por orden alfabético:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a>app(App\Services\AgendaService::<span class="kw">class</span>)-&gt;buscar(<span class="st">''</span>)-&gt;pluck(<span class="st">'created_at'</span><span class="ot">,</span> <span class="st">'nombre'</span>)-&gt;all()<span class="ot">;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb12-1"><a href="#cb12-1" aria-label="1"></a>app(App\Services\AgendaService::<span class="kw">class</span>)-&gt;buscar(<span class="st">''</span>)-&gt;pluck(<span class="st">'created_at'</span><span class="ot">,</span> <span class="st">'nombre'</span>)-&gt;map(<span class="kw">fn</span> (<span class="va">$f</span>) =&gt; <span class="dt">(string)</span> <span class="va">$f</span>)-&gt;all()<span class="ot">;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <pre><code>= [
     "Marta" =&gt; "2026-07-24 09:01:00",
     "Álex" =&gt; "2026-07-24 09:02:10",
@@ -891,7 +901,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   ]</code></pre>
 <p>(Los nombres y las fechas serán los de tu agenda.) Y, por último, que sigue paginando:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb14-1"><a href="#cb14-1" aria-label="1"></a><span class="fu">get_class</span>(app(App\Services\AgendaService::<span class="kw">class</span>)-&gt;buscar(<span class="st">''</span>))<span class="ot">;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<pre><code>= "Illuminate\Pagination\LengthAwarePaginator"</code></pre>
+<pre><code>= Illuminate\Pagination\LengthAwarePaginator {
+    …
+  }</code></pre>
 <p>Para volver a la versión original, comenta la línea del <code>bind()</code>, reinicia tinker y repite el primer comando: aparecerá <code>App\Services\AgendaService</code>.</p>
 </section>
 <section id="resumen-qué-patrón-interviene-en-cada-elemento" class="level3">
@@ -917,7 +929,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><code>AgendaService $servicio</code> en <code>index()</code></td>
-<td>El controlador pide el servicio en vez de crearlo; lo entrega el contenedor</td>
+<td>El controlador pide el servicio en vez de crearlo (este lo devuelve el contenedor)</td>
 <td><strong>Inyección de dependencias</strong></td>
 </tr>
 <tr class="odd">
@@ -1036,7 +1048,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p><code>validaDevolucion(string $fecha): bool</code> — la fecha propuesta es futura y no supera <code>fechaLimite()</code>.</p></li>
 </ul></li>
 <li><p>Refactoriza los controladores de EJ3 y EJ4 para que <strong>toda</strong> esa lógica pase por el servicio inyectado (nada de <code>new</code>, y ningún cálculo de fechas ni comprobación de límites en el controlador). Esto sustituye la validación de <code>dias_max</code> en días naturales que hiciste en el punto 4 de EJ4: a partir de ahora, la fecha de devolución se valida con <code>validaDevolucion()</code>.</p></li>
-<li><p>Justifica por escrito qué principio mejora cada extracción y qué patrón interviene en cada elemento (MVC, inyección de dependencias, responsabilidad única). Puedes hacerlo con una tabla como la del resumen de este bloque: un elemento por fila, con qué hace y qué principio o patrón aplica.</p></li>
 <li><p>Demuestra la sustituibilidad: crea <code>DisponibilidadConFestivosService</code>, que además descuente los festivos definidos en <code>config('prestamos.festivos')</code>, y actívala con un binding en el <code>register()</code> de un provider (<code>AppServiceProvider</code> o uno propio creado con <code>make:provider</code>) <strong>sin tocar ningún controlador</strong>.</p>
 <ul>
 <li>Esa clave <code>festivos</code> aún no existe en tu configuración: añádela a <code>config/prestamos.php</code> como un array de fechas <code>Y-m-d</code> (puede ir escrito directamente en el fichero).</li>
@@ -1060,8 +1071,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>La ficha muestra la <strong>fecha de devolución</strong> (cuándo toca devolverlo, no cuándo se prestó) cuando el videojuego está prestado.</li>
 <li>Los tres métodos del servicio están correctos (incluido el salto de fines de semana, verificado con <code>fechaLimite()</code> desde una fecha fija que cruce un fin de semana).</li>
 <li>Los controladores no tienen lógica.</li>
-<li>El binding alternativo está demostrado, con el antes/después.</li>
-<li>La justificación escrita de los principios y patrones está entregada.</li>
+<li>El bind funciona, con el antes/después.</li>
+<li>Se saben identificar qué principios y patrones intervienen en el ejercicio (MVC, inyección de dependencias, responsabilidad única).</li>
 </ol>
 </div>
 </div>
