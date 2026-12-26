@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bbbd7c557a9e89d6a86783530cb287dd.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6c00902a2fa3da1620e6eaf02ddde574.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-fbb840b272664a1645e2eea2af6a5b38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-6c00902a2fa3da1620e6eaf02ddde574.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-227b2f37a4e1427d7c46fd48f2712350.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-72af4eafc86e7389e8cfebf16b4a8ef5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-227b2f37a4e1427d7c46fd48f2712350.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -680,7 +680,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="qué-aprenderás" class="level3">
 <h3 class="anchored" data-anchor-id="qué-aprenderás">Qué aprenderás</h3>
 <p>En esta unidad las aplicaciones dejan de trabajar con <strong>datos temporales en memoria</strong> para <strong>persistirlos de forma segura</strong> en una base de datos relacional mediante <strong>PDO</strong> (PHP Data Objects), la capa nativa de acceso a datos de PHP.</p>
-<p>Ya sabes construir aplicaciones con la arquitectura MVC de un framework, pero si la base de datos falla o recibes un ataque de inyección SQL, un desarrollador debe entender exactamente qué ocurre en el cable. En esta unidad nos quitamos momentáneamente la comodidad de la abstracción para abrir el “capó” y dominar el motor nativo sobre el que se construyen los frameworks profesionales.</p>
+<p>Ya sabes construir aplicaciones con la arquitectura MVC de un framework, pero conviene entender qué ocurre por debajo cuando la base de datos falla o llega un ataque de inyección SQL. En esta unidad dejamos de lado la abstracción del ORM y trabajamos directamente con PDO, la capa nativa sobre la que se construyen los frameworks profesionales.</p>
 </section>
 <section id="objetivos" class="level3">
 <h3 class="anchored" data-anchor-id="objetivos">Objetivos</h3>
@@ -795,18 +795,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Trabajaremos con <strong>PDO nativo</strong>, que es la API que de verdad hay que dominar. PDO es además la base sobre la que Laravel construye su ORM Eloquent (que viste en la UD5): al final de la unidad entenderás “qué ocurre por debajo” de ese ORM.</p>
+<p>Trabajaremos con <strong>PDO nativo</strong>, que es la API que conviene dominar a fondo. PDO es además la base sobre la que Laravel construye su ORM Eloquent (que viste en la UD5): al final de la unidad entenderás “qué ocurre por debajo” de ese ORM.</p>
 </div>
 </div>
 </section>
 <section id="recursos-y-materiales" class="level3">
 <h3 class="anchored" data-anchor-id="recursos-y-materiales">Recursos y materiales</h3>
 <ul>
-<li>Docker (obligatorio desde esta unidad — ver <a href="../UD5/02-instalacion-laravel.html" class="quarto-xref"><span>Laravel: instalación y estructura</span></a>)</li>
-<li>MySQL/MariaDB (vía el servicio <code>db</code> del <code>docker-compose.yml</code>, no instalación aparte)</li>
-<li><a href="https://www.php.net/manual/es/">Documentación oficial de PHP</a></li>
-<li>Navegador con herramientas de desarrollador (F12)</li>
-<li>Editor de código (VS Code recomendado)</li>
+<li>Docker (obligatorio — ver <a href="../UD5/02-instalacion-laravel.html" class="quarto-xref"><span>Laravel: instalación y estructura</span></a>).</li>
+<li>MySQL/MariaDB (vía el servicio <code>db</code> del <code>docker-compose.yml</code>, no instalación aparte).</li>
+<li><a href="https://www.php.net/manual/es/">Documentación oficial de PHP</a>.</li>
+<li>Navegador con herramientas de desarrollador (F12).</li>
+<li>Editor de código (VS Code recomendado).</li>
 </ul>
 <section id="base-de-datos-de-prácticas" class="level4">
 <h4 class="anchored" data-anchor-id="base-de-datos-de-prácticas">Base de datos de prácticas</h4>
@@ -815,7 +815,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h5 class="anchored" data-anchor-id="diagrama-uml">Diagrama UML</h5>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="./img/uml-biblioteca.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+<p><img src="./img/uml-biblioteca.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
 </figure>
 </div>
 </section>

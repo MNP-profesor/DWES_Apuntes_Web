@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bbbd7c557a9e89d6a86783530cb287dd.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6c00902a2fa3da1620e6eaf02ddde574.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-fbb840b272664a1645e2eea2af6a5b38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-6c00902a2fa3da1620e6eaf02ddde574.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-227b2f37a4e1427d7c46fd48f2712350.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-72af4eafc86e7389e8cfebf16b4a8ef5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-227b2f37a4e1427d7c46fd48f2712350.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -730,7 +730,7 @@ Carlos Vidal    carlos@example.com</code></pre>
 <p><strong>Por qué aquí usamos <code>bindValue()</code> en vez de <code>execute([':clave' =&gt; valor])</code></strong> (el patrón que has usado hasta ahora en el resto de la sección):</p>
 <ul>
 <li><p><code>execute()</code> con un array asocia todos los valores como texto (<code>PDO::PARAM_STR</code>) por defecto, sin distinguir tipos. Pero MySQL <strong>no acepta</strong> <code>LIMIT</code>/<code>OFFSET</code> como valores entrecomillados — si <code>:lim</code> llega como <code>'2'</code> (con comillas, por ser tratado como cadena) en vez de <code>2</code> (número), la consulta falla con un error de sintaxis SQL.</p></li>
-<li><p><code>bindValue()</code> deja indicar explícitamente el tipo de cada parámetro por separado, uno a uno, antes de <code>execute()</code>; aquí forzamos <code>PDO::PARAM_INT</code> en <code>:lim</code> y <code>:off</code> para que viajen como números de verdad. <code>:q</code> no necesita esta adaptación porque sí puede ir como texto normal (ahí se usa el tipo por defecto).</p></li>
+<li><p><code>bindValue()</code> deja indicar explícitamente el tipo de cada parámetro por separado, uno a uno, antes de <code>execute()</code>; aquí forzamos <code>PDO::PARAM_INT</code> en <code>:lim</code> y <code>:off</code> para que se traten como enteros, no como texto. <code>:q</code> no necesita esta adaptación porque sí puede ir como texto normal (ahí se usa el tipo por defecto).</p></li>
 </ul>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
