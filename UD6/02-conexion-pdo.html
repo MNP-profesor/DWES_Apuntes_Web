@@ -745,6 +745,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-28"><a href="#cb3-28" aria-label="28"></a><span class="fu">volumes</span><span class="kw">:</span></span>
 <span id="cb3-29"><a href="#cb3-29" aria-label="29"></a><span class="at">  </span><span class="fu">biblioteca_db_data</span><span class="kw">:</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="ex">docker</span> compose up <span class="at">-d</span> <span class="at">--build</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Con el contenedor en marcha, carga <strong>una vez</strong> el esquema y los datos de prácticas. Guarda las sentencias SQL de la presentación (apartado “Sentencias SQL iniciales”) como <code>schema.sql</code> en la carpeta del proyecto y cárgalas en el contenedor (los datos quedan en el volumen, no hay que repetirlo en cada arranque):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="ex">docker</span> compose exec <span class="at">-T</span> db mysql <span class="at">--default-character-set</span><span class="op">=</span>utf8mb4 <span class="at">-uroot</span> <span class="at">-proot</span> biblioteca <span class="op">&lt;</span> schema.sql</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -791,28 +793,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><p>Para comprobar que funciona, genera un pequeño script <code>index.php</code> que obtenga la conexión y muestre cuántos libros hay en el catálogo.</p></li>
 </ul>
 <p>Código incompleto de partida:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="kw">&lt;?php</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a><span class="co">// Conexion.php</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a><span class="kw">class</span> Conexion {</span>
-<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>    <span class="kw">private</span> <span class="kw">static</span> <span class="ot">?</span><span class="bu">PDO</span> <span class="va">$pdo</span> <span class="op">=</span> <span class="kw">null</span><span class="ot">;</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a></span>
-<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a>    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">function</span> getInstanciaPDO()<span class="ot">:</span> <span class="bu">PDO</span> {</span>
-<span id="cb5-7"><a href="#cb5-7" aria-label="7"></a>        <span class="cf">if</span> (<span class="kw">self</span>::<span class="va">$pdo</span> <span class="op">===</span> <span class="kw">null</span>) {</span>
-<span id="cb5-8"><a href="#cb5-8" aria-label="8"></a></span>
-<span id="cb5-9"><a href="#cb5-9" aria-label="9"></a>          <span class="co">// </span><span class="al">TODO</span><span class="co">: Obtener valores de las variables de entorno</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-label="10"></a>    </span>
-<span id="cb5-11"><a href="#cb5-11" aria-label="11"></a>            <span class="va">$dsn</span> <span class="op">=</span> <span class="st">"mysql:host=</span><span class="va">$host</span><span class="st">;dbname=</span><span class="va">$db</span><span class="st">;charset=utf8mb4"</span><span class="ot">;</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-label="12"></a></span>
-<span id="cb5-13"><a href="#cb5-13" aria-label="13"></a>            <span class="cf">try</span> {</span>
-<span id="cb5-14"><a href="#cb5-14" aria-label="14"></a>                <span class="co">//</span><span class="al">TODO</span><span class="co">: Atributos que no pueden faltar (los vistos arriba)</span></span>
-<span id="cb5-15"><a href="#cb5-15" aria-label="15"></a></span>
-<span id="cb5-16"><a href="#cb5-16" aria-label="16"></a>            } <span class="cf">catch</span> (<span class="bu">PDOException</span> <span class="va">$e</span>) {</span>
-<span id="cb5-17"><a href="#cb5-17" aria-label="17"></a>                <span class="co">//</span><span class="al">TODO</span><span class="co">: Log de errores</span></span>
-<span id="cb5-18"><a href="#cb5-18" aria-label="18"></a>            }</span>
-<span id="cb5-19"><a href="#cb5-19" aria-label="19"></a>        }</span>
-<span id="cb5-20"><a href="#cb5-20" aria-label="20"></a>        <span class="cf">return</span> <span class="kw">self</span>::<span class="va">$pdo</span><span class="ot">;</span></span>
-<span id="cb5-21"><a href="#cb5-21" aria-label="21"></a>    }</span>
-<span id="cb5-22"><a href="#cb5-22" aria-label="22"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="kw">&lt;?php</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a><span class="co">// Conexion.php</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a><span class="kw">class</span> Conexion {</span>
+<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a>    <span class="kw">private</span> <span class="kw">static</span> <span class="ot">?</span><span class="bu">PDO</span> <span class="va">$pdo</span> <span class="op">=</span> <span class="kw">null</span><span class="ot">;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-label="6"></a>    <span class="kw">public</span> <span class="kw">static</span> <span class="kw">function</span> getInstanciaPDO()<span class="ot">:</span> <span class="bu">PDO</span> {</span>
+<span id="cb6-7"><a href="#cb6-7" aria-label="7"></a>        <span class="cf">if</span> (<span class="kw">self</span>::<span class="va">$pdo</span> <span class="op">===</span> <span class="kw">null</span>) {</span>
+<span id="cb6-8"><a href="#cb6-8" aria-label="8"></a></span>
+<span id="cb6-9"><a href="#cb6-9" aria-label="9"></a>          <span class="co">// </span><span class="al">TODO</span><span class="co">: Obtener valores de las variables de entorno</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-label="10"></a>    </span>
+<span id="cb6-11"><a href="#cb6-11" aria-label="11"></a>            <span class="va">$dsn</span> <span class="op">=</span> <span class="st">"mysql:host=</span><span class="va">$host</span><span class="st">;dbname=</span><span class="va">$db</span><span class="st">;charset=utf8mb4"</span><span class="ot">;</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-label="12"></a></span>
+<span id="cb6-13"><a href="#cb6-13" aria-label="13"></a>            <span class="cf">try</span> {</span>
+<span id="cb6-14"><a href="#cb6-14" aria-label="14"></a>                <span class="co">//</span><span class="al">TODO</span><span class="co">: Atributos que no pueden faltar (los vistos arriba)</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-label="15"></a></span>
+<span id="cb6-16"><a href="#cb6-16" aria-label="16"></a>            } <span class="cf">catch</span> (<span class="bu">PDOException</span> <span class="va">$e</span>) {</span>
+<span id="cb6-17"><a href="#cb6-17" aria-label="17"></a>                <span class="co">//</span><span class="al">TODO</span><span class="co">: Log de errores</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-label="18"></a>            }</span>
+<span id="cb6-19"><a href="#cb6-19" aria-label="19"></a>        }</span>
+<span id="cb6-20"><a href="#cb6-20" aria-label="20"></a>        <span class="cf">return</span> <span class="kw">self</span>::<span class="va">$pdo</span><span class="ot">;</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-label="21"></a>    }</span>
+<span id="cb6-22"><a href="#cb6-22" aria-label="22"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Con los datos de prácticas, la salida debe ser:</p>
 <pre><code>Libros en catálogo: 17</code></pre>
 <div class="callout callout-style-default callout-warning callout-titled">
