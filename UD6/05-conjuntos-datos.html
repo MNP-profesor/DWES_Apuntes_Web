@@ -773,7 +773,8 @@ El código Da Vinci - Dan Brown</code></pre>
 </section>
 <section id="el-conjunto-de-datos-qué-hacer-con-él-una-vez-recuperado" class="level2">
 <h2 class="anchored" data-anchor-id="el-conjunto-de-datos-qué-hacer-con-él-una-vez-recuperado">El conjunto de datos: qué hacer con él una vez recuperado</h2>
-<p><code>fetchAll()</code> no te da una fila: te da el <strong>conjunto completo</strong> de resultados, un array con un elemento por fila. Una vez está en PHP, ya no hace falta volver a la base de datos para filtrarlo, ordenarlo o resumirlo — son operaciones sobre un array normal, con las funciones de orden superior que ya conoces de UD3 (<code>array_filter</code>, <code>array_map</code>, <code>array_reduce</code>), ahora aplicadas sobre un array de <strong>objetos</strong> en vez de arrays asociativos.</p>
+<p>Mientras que <code>fetch()</code> devuelve <strong>una sola fila</strong>, <code>fetchAll()</code> las devuelve <strong>todas a la vez</strong>: un array con un elemento por fila (sobre el ejemplo, un objeto <code>Libro</code> por cada libro).</p>
+<p>Decidir <strong>cuántas</strong> filas traes (filtrar, ordenar o limitar) sigue siendo cosa del SQL (<code>WHERE</code>, <code>ORDER BY</code>, <code>LIMIT</code>). Pero cuando necesitas el conjunto entero, una vez está en PHP puedes recorrerlo, contarlo o calcular valores derivados sin otra consulta: son operaciones sobre un array normal con las <strong>funciones de orden superior</strong> de UD3 (<code>array_filter</code>, <code>array_map</code>, <code>array_reduce</code>), ahora sobre un array de <strong>objetos</strong> en vez de arrays asociativos.</p>
 <p>El ejemplo anterior traía solo 3 libros (<code>LIMIT 3</code>). Para operar sobre <strong>todo</strong> el catálogo, recupéralo entero en su propio array y trabaja sobre él:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="kw">&lt;?php</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-label="2"></a><span class="co">// Recuperamos el catálogo completo como objetos Libro</span></span>
@@ -810,13 +811,13 @@ Copias libres en total: 47</code></pre>
 </section>
 <section id="calcular-valores-derivados-a-partir-de-fechas" class="level2">
 <h2 class="anchored" data-anchor-id="calcular-valores-derivados-a-partir-de-fechas">Calcular valores derivados a partir de fechas</h2>
-<p>A veces un objeto necesita calcular algo a partir de una fecha, como los días transcurridos desde una fecha hasta hoy. La diferencia entre dos fechas se obtiene con <code>DateTime</code> y su método <code>diff()</code>:</p>
+<p>A veces un objeto necesita calcular algo a partir de una fecha, como por ejemplo, los días transcurridos desde una fecha hasta hoy.</p>
+<p>En PHP, la diferencia entre dos fechas se obtiene con <code>DateTime</code> y su método <code>diff()</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="kw">&lt;?php</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-label="2"></a><span class="va">$alta</span> <span class="op">=</span> <span class="kw">new</span> <span class="bu">DateTime</span>(<span class="st">'2025-01-20'</span>)<span class="ot">;</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-label="3"></a><span class="va">$hoy</span>  <span class="op">=</span> <span class="kw">new</span> <span class="bu">DateTime</span>()<span class="ot">;</span></span>
 <span id="cb7-4"><a href="#cb7-4" aria-label="4"></a><span class="va">$dias</span> <span class="op">=</span> <span class="va">$alta</span>-&gt;diff(<span class="va">$hoy</span>)-&gt;days<span class="ot">;</span>   <span class="co">// número de días entre ambas fechas</span></span>
 <span id="cb7-5"><a href="#cb7-5" aria-label="5"></a><span class="kw">echo</span> <span class="st">"Antigüedad: </span><span class="va">$dias</span><span class="st"> días"</span><span class="ot">;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Encaja bien dentro de un método de una clase rellenada con <code>FETCH_CLASS</code>: la propiedad guarda la fecha (por ejemplo <code>alta</code>) y el método devuelve el valor calculado.</p>
 </section>
 <section id="actividades" class="level2">
 <h2 class="anchored" data-anchor-id="actividades">Actividades</h2>
@@ -840,7 +841,7 @@ Copias libres en total: 47</code></pre>
 <ul>
 <li>Muestra los libros en una tabla con su título, autor y número de copias libres.</li>
 <li>Incluye un buscador por título con <code>LIKE</code> <strong>parametrizado</strong> que conserve el término tras enviar.</li>
-<li>Pagina los resultados de 5 en 5 con <code>LIMIT</code>/<code>OFFSET</code>. Inserta más libros para poder probar.</li>
+<li>Pagina los resultados de 5 en 5 con <code>LIMIT</code>/<code>OFFSET</code>.</li>
 <li>Recupera los libros con <code>FETCH_CLASS</code> sobre tu clase <code>Libro</code>, y en la tabla usa un método de esa clase (por ejemplo, uno que indique si el libro está disponible).</li>
 <li>Sobre el array de objetos ya recuperado (el de la página actual, sin otra consulta SQL), calcula con <code>array_filter</code> cuántos de los libros mostrados están disponibles, y muéstralo como un contador (p.&nbsp;ej. “3 de 5 disponibles”).</li>
 <li>Toda la salida escapada con <code>htmlspecialchars()</code>.</li>

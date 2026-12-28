@@ -626,49 +626,49 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Una aplicación web delega la persistencia de sus datos en un <strong>SGBD</strong> (sistema gestor de bases de datos). Para hablar con él, PHP ofrece tres enfoques:</p>
-<ul>
-<li><strong>Extensión específica</strong> (<code>mysqli</code>): solo MySQL/MariaDB. Rápida, pero ata el código a un motor.</li>
-<li><strong>PDO</strong>: capa común a más de una docena de motores.</li>
-<li><strong>ORM</strong> (Eloquent): mapean tablas a objetos y ocultan el SQL. Por debajo usan PDO.</li>
-</ul>
-<p>Utilizaremos <strong>PDO</strong> porque es independiente del motor, ofrece sentencias preparadas homogéneas (clave para la seguridad) y es la base de Eloquent.</p>
+<p>Una aplicación web guarda sus datos en un <strong>SGBD</strong> (sistema gestor de bases de datos). PHP ofrece tres formas de comunicarse con él:</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 37%">
-<col style="width: 41%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
 <col style="width: 20%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Aspecto</th>
-<th><code>mysqli</code></th>
-<th>PDO</th>
+<th>Enfoque</th>
+<th>Ejemplo</th>
+<th>Motores</th>
+<th>Sentencias preparadas</th>
+<th>¿Escribes el SQL?</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Motores</td>
+<td>Extensión de un motor</td>
+<td><code>mysqli</code></td>
 <td>Solo MySQL/MariaDB</td>
-<td>12+ (MySQL, PostgreSQL, SQLite…)</td>
+<td>Sí, con sintaxis propia</td>
+<td>Sí</td>
 </tr>
 <tr class="even">
-<td>Sentencias preparadas</td>
-<td>Sí (sintaxis propia)</td>
-<td>Sí (homogénea, marcadores con nombre)</td>
+<td>Capa de abstracción</td>
+<td><code>PDO</code></td>
+<td>Muchos (MySQL, PostgreSQL, SQLite…)</td>
+<td>Sí, homogéneas (marcadores <code>:nombre</code>)</td>
+<td>Sí</td>
 </tr>
 <tr class="odd">
-<td>Estilo de API</td>
-<td>Procedimental y OO</td>
-<td>Solo OO</td>
-</tr>
-<tr class="even">
-<td>Errores</td>
-<td>Códigos / excepciones</td>
-<td>Excepciones</td>
+<td>ORM</td>
+<td><code>Eloquent</code></td>
+<td>Muchos (sobre PDO)</td>
+<td>Las genera por ti</td>
+<td>No</td>
 </tr>
 </tbody>
 </table>
+<p>En este módulo usamos <strong>PDO</strong>: funciona con muchos motores, ofrece sentencias preparadas homogéneas (clave para la seguridad) y es la base sobre la que se construye Eloquent (UD5).</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">

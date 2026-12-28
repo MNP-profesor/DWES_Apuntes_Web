@@ -670,7 +670,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="documentar-con-phpdoc" class="level2">
 <h2 class="anchored" data-anchor-id="documentar-con-phpdoc">Documentar con PHPDoc</h2>
-<p>En una unidad sin framework, documentar bien importa todavía más: no hay un IDE que infiera automáticamente qué espera cada método a partir de las convenciones de un ORM. Cada clase y método público lleva un bloque <code>/** ... */</code> que explica el <strong>contrato</strong> — qué recibe, qué devuelve, qué casos límite gestiona — no una traducción literal del nombre del método.</p>
+<p>En una unidad sin framework, documentar bien importa todavía más. Sin la estructura y las convenciones de un framework, nada indica por sí solo qué recibe y qué devuelve cada método; esa información la aportas tú. Cada clase y método público lleva un bloque <code>/** ... */</code> que explica el <strong>contrato</strong> (qué recibe, qué devuelve, qué casos límite gestiona).</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource php number-lines code-with-copy"><code class="sourceCode php"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="kw">&lt;?php</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-label="2"></a><span class="co">/**</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-label="3"></a><span class="co"> * Registra un préstamo de forma transaccional: descuenta una copia</span></span>
@@ -772,7 +772,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Vas a terminar de desarrollar la aplicación web completa para gestionar la biblioteca, integrando todo lo trabajado en la unidad. Parte de tus soluciones de EJ1 a EJ4; aquí no hay código nuevo que se te dé, sino que unes las piezas en una aplicación coherente.</p>
 <p>Funcionalidades mínimas:</p>
 <ul>
-<li><p><strong>Catálogo de libros</strong> con búsqueda por título y paginación (a partir de EJ3), mostrando de un vistazo cuántas copias quedan libres.</p></li>
+<li><p><strong>Catálogo de libros</strong> con búsqueda por título y paginación (a partir de EJ3), mostrando cuántas copias quedan libres y con un botón por fila para <strong>eliminar un libro</strong> respetando la integridad (EJ4).</p></li>
 <li><p><strong>Ficha de libro</strong> con sus datos y la lista de préstamos activos (socios que lo tienen), resuelta con <code>JOIN</code>.</p></li>
 <li><p><strong>Gestión de socios</strong>: listado, alta con validación y baja respetando la integridad (EJ4).</p></li>
 <li><p><strong>Préstamos y devoluciones</strong> como operaciones transaccionales (EJ4).</p></li>
